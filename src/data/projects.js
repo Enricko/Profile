@@ -17,7 +17,7 @@ export const PROJECTS = [
     category: 'Self-hosted web desktop',
     featured: true,
     summary:
-      'Resource Administration & Storage Toolkit: turns any Linux server into a fast, self-hosted web desktop shipped as a single Rust binary (~53 MiB RAM) with a live browser playground.',
+      'Resource Administration & Storage Toolkit: turns any Linux server into a fast, self-hosted web desktop shipped as a single Rust binary with a live browser playground.',
     highlights: [
       'Single Rust + Axum binary with embedded UI and SQLite — no Node.js or external database on the host',
       'Multi-window desktop for File Station, Docker Compose, domain Mail, live Resource Monitor, backups, and browser terminals',
