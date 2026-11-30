@@ -17,21 +17,22 @@ export const PROJECTS = [
     category: 'Self-hosted web desktop',
     featured: true,
     summary:
-      'Resource Administration & Storage Toolkit: turns any Linux server into a fast, self-hosted web desktop shipped as a single Rust binary (~18 MiB idle RAM).',
+      'Resource Administration & Storage Toolkit: turns any Linux server into a fast, self-hosted web desktop shipped as a single Rust binary (~53 MiB RAM) with a live browser playground.',
     highlights: [
-      'Single Rust + Axum binary with embedded frontend assets and SQLite — no Node.js or external DB on the host',
-      'Multi-window web desktop for File Station, Docker Compose stacks, live resource metrics, backups, and terminals',
-      'Signed Package Center catalog, NAS-style permissions, and live SSE sync across sessions and devices',
+      'Single Rust + Axum binary with embedded UI and SQLite — no Node.js or external database on the host',
+      'Multi-window desktop for File Station, Docker Compose, domain Mail, live Resource Monitor, backups, and browser terminals',
+      'Signed App Center catalog, NAS-style multi-user groups & Effective Access, and live SSE sync across desktop and mobile',
     ],
     image: {
       src: '/projects/rast-desktop.webp',
       width: 1280,
       height: 800,
       alt: 'RAST dark-theme web desktop showing windowed File Station, Resource Monitor, and taskbar on a Linux server.',
-      caption: 'Screenshot of the real RAST web desktop in dark theme.',
+      caption: 'Screenshot of RAST dark theme — try the interactive playground at runrast.com.',
     },
     tags: ['Rust', 'Axum', 'SQLite', 'Docker', 'SSE'],
     links: {
+      live: 'https://runrast.com',
       code: 'https://github.com/Enricko/rast',
     },
   },
