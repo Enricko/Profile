@@ -15,15 +15,15 @@ export default function Hero() {
             Available for Web, Mobile &amp; Desktop engineering
           </a>
 
-          <h1 className="hero-title animate-up delay-200">
+          <h1 className="hero-title">
             Enricko Putra <span className="hero-title-last">Hartono</span>
           </h1>
 
-          <p className="hero-role animate-up delay-200">
+          <p className="hero-role">
             Software Engineer <span aria-hidden="true">·</span> a.k.a. <span className="hero-alias">Lufria</span>
           </p>
 
-          <p className="hero-lead animate-up delay-300">
+          <p className="hero-lead">
             Building high-performance systems across web, desktop, and mobile — with a
             production workflow powered by <em className="serif">agentic AI</em> coding tools,
             model routing, and self-hosted infrastructure.
