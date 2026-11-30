@@ -66,7 +66,7 @@ export default function Navbar({ rainActive, rainMode = 'none', onRandomizeRain 
   return (
     <nav className={`navbar ${scrolled || menuOpen ? 'scrolled' : ''}`} aria-label="Primary">
       <div className="container nav-container">
-        <a href="#home" className="brand" aria-label="Enricko Putra Hartono — back to top">
+        <a href="#home" className="brand" aria-label="Enricko/lufria — back to top">
           <Brand />
         </a>
 

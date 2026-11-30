@@ -7,30 +7,146 @@
     <meta name="theme-color" content="#09090b" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-    <title>Enricko Putra Hartono — Software Engineer</title>
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
-    <meta name="description" content="Portfolio of Enricko Putra Hartono (Lufria), a Software Engineer building high-performance Web, Mobile, and Desktop systems with a production workflow powered by agentic AI tools." />
+    <title>Enricko Putra Hartono — Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Enricko Putra Hartono (Lufria): Software Engineer building Rust, web, native desktop, and self-hosted Linux systems."
+    />
+    <meta name="author" content="Enricko Putra Hartono" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://lufria.tech/" />
 
     <meta property="og:title" content="Enricko Putra Hartono — Software Engineer" />
-    <meta property="og:description" content="Software engineer building web, mobile, and desktop applications with an AI-assisted, human-reviewed workflow." />
+    <meta
+      property="og:description"
+      content="Software Engineer building high-performance Rust, web, native desktop, and self-hosted Linux systems — featuring RAST and Desktop Remote."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lufria.tech/" />
     <meta property="og:site_name" content="Enricko Putra Hartono" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Enricko Putra Hartono — Software Engineer" />
-    <meta name="twitter:description" content="Software engineer building web, mobile, and desktop applications with an AI-assisted, human-reviewed workflow." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://lufria.tech/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Enricko Putra Hartono (Lufria) — Software Engineer portfolio featuring RAST and Desktop Remote" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JPYH5RMRN"></script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Enricko Putra Hartono — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software Engineer building high-performance Rust, web, native desktop, and self-hosted Linux systems — featuring RAST and Desktop Remote."
+    />
+    <meta name="twitter:image" content="https://lufria.tech/og-image.png" />
+    <meta name="twitter:image:alt" content="Enricko Putra Hartono (Lufria) — Software Engineer portfolio" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://lufria.tech/#website",
+            "url": "https://lufria.tech/",
+            "name": "Enricko Putra Hartono — Software Engineer",
+            "description": "Portfolio of Enricko Putra Hartono (Lufria): Software Engineer building Rust, web, native desktop, and self-hosted Linux systems.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://lufria.tech/#person",
+            "name": "Enricko Putra Hartono",
+            "alternateName": "Lufria",
+            "url": "https://lufria.tech/",
+            "image": "https://lufria.tech/og-image.png",
+            "jobTitle": "Software Engineer",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "PT. Binav Maju Sejahtera"
+            },
+            "alumniOf": [
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Universitas AMIKOM Yogyakarta"
+              },
+              {
+                "@type": "EducationalOrganization",
+                "name": "SMKN 1 Bantul"
+              }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Yogyakarta",
+              "addressCountry": "ID"
+            },
+            "knowsAbout": [
+              "Rust",
+              "TypeScript",
+              "React",
+              "Go",
+              "Python",
+              "Swift",
+              "Flutter",
+              "Laravel",
+              "Self-hosted Linux Infrastructure",
+              "WebSocket"
+            ],
+            "sameAs": [
+              "https://github.com/Enricko",
+              "https://www.linkedin.com/in/enricko-putra-hartono-744646233/",
+              "https://instagram.com/enricko_putra_h",
+              "https://www.youtube.com/@ENRICKOPUTRAHARTONO"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Google tag (gtag.js) — deferred until idle or first interaction so it never blocks FCP/LCP -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-0JPYH5RMRN');
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0JPYH5RMRN';
+          document.head.appendChild(s);
+        }
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
+          window.addEventListener(ev, loadGtag, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadGtag, { timeout: 3500 });
+          } else {
+            setTimeout(loadGtag, 2500);
+          }
+        }, { once: true });
+      })();
     </script>
   </head>
   <body>

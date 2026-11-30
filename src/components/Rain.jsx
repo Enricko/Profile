@@ -22,6 +22,8 @@ const SKILL_LOGOS = [
   '/logos/laravel.svg',
   '/logos/php.svg',
   '/logos/python.svg',
+  '/logos/rust.svg',
+  '/logos/swift.svg',
   '/logos/go.svg',
   '/logos/mysql.svg',
   '/logos/postgresql.svg',

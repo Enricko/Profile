@@ -1,24 +1,45 @@
-import React, { useEffect, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
-import Rain from './components/Rain'
 import { rollRainMode } from './lib/rainModes'
 import Hero from './components/Hero'
 import About from './components/About'
-import Skills from './components/Skills'
 import Experience from './components/Experience'
-import Education from './components/Education'
 import Projects from './components/Projects'
-import GithubContributions from './components/GithubContributions'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import Skills from './components/Skills'
 import Effects from './components/Effects'
+
+const Rain = lazy(() => import('./components/Rain'))
+const Education = lazy(() => import('./components/Education'))
+const GithubContributions = lazy(() => import('./components/GithubContributions'))
+const Contact = lazy(() => import('./components/Contact'))
+const Footer = lazy(() => import('./components/Footer'))
 
 function App() {
   const [rainMode, setRainMode] = useState(() => rollRainMode())
+  const [rainReady, setRainReady] = useState(false)
 
   useEffect(() => {
-    document.body.classList.toggle('rain-mode', rainMode !== 'none')
-  }, [rainMode])
+    document.body.classList.toggle('rain-mode', rainReady && rainMode !== 'none')
+  }, [rainReady, rainMode])
+
+  useEffect(() => {
+    let cancelled = false
+    const start = () => {
+      if (!cancelled) setRainReady(true)
+    }
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(start, { timeout: 2200 })
+      return () => {
+        cancelled = true
+        window.cancelIdleCallback(id)
+      }
+    }
+    const timer = window.setTimeout(start, 1200)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [])
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -30,28 +51,49 @@ function App() {
       });
     }, { threshold: 0.15 });
 
-    const elements = document.querySelectorAll('.reveal-on-scroll');
-    elements.forEach((el) => observer.observe(el));
+    const observeAll = () => {
+      document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach((el) => observer.observe(el));
+    };
+    observeAll();
 
-    return () => observer.disconnect();
+    const mut = new MutationObserver(observeAll);
+    mut.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mut.disconnect();
+      observer.disconnect();
+    };
   }, []);
+
+  const handleRandomizeRain = () => {
+    setRainReady(true)
+    setRainMode((m) => rollRainMode(m))
+  }
 
   return (
     <div className="app-container">
       <Effects />
-      <Rain mode={rainMode} />
-      <Navbar rainActive={rainMode !== 'none'} rainMode={rainMode} onRandomizeRain={() => setRainMode((m) => rollRainMode(m))} />
+      {rainReady && (
+        <Suspense fallback={null}>
+          <Rain mode={rainMode} />
+        </Suspense>
+      )}
+      <Navbar rainActive={rainMode !== 'none'} rainMode={rainMode} onRandomizeRain={handleRandomizeRain} />
       <main>
         <Hero />
         <About />
         <Experience />
         <Projects />
         <Skills />
-        <Education />
-        <GithubContributions />
-        <Contact />
+        <Suspense fallback={null}>
+          <Education />
+          <GithubContributions />
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   )
 }
