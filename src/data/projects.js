@@ -13,7 +13,7 @@ export const PROJECTS = [
     id: 'rast',
     name: 'RAST',
     group: 'public',
-    status: 'live',
+    status: 'open-source',
     category: 'Self-hosted web desktop',
     featured: true,
     summary:
@@ -32,7 +32,6 @@ export const PROJECTS = [
     },
     tags: ['Rust', 'Axum', 'SQLite', 'Docker', 'SSE'],
     links: {
-      live: 'https://desktop.lufria.tech',
       code: 'https://github.com/Enricko/rast',
     },
   },

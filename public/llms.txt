@@ -4,7 +4,7 @@
 
 ## Featured Projects
 
-- [RAST](https://github.com/Enricko/rast): Resource Administration & Storage Toolkit — single-binary Rust + Axum self-hosted web desktop for Linux servers (~18 MiB idle RAM). Live at [desktop.lufria.tech](https://desktop.lufria.tech).
+- [RAST](https://github.com/Enricko/rast): Resource Administration & Storage Toolkit — single-binary Rust + Axum self-hosted web desktop for Linux servers (~18 MiB idle RAM).
 - [Desktop Remote](https://github.com/Enricko/desktop-remote): Single-executable 100% Rust Windows Remote Desktop Host with DXGI/GDI browser streaming, PC audio, two-way voice/chat, 1-click RDP, and embedded Cloudflare Tunnel.
 - [Lufria Monitor](https://github.com/Enricko/lufria-monitor): Self-hosted Linux home-server monitoring dashboard with live WebSocket metrics, power cost in kWh/Rupiah, passkey sign-in, and browser terminal.
 - [Calculator Rebuild](https://github.com/Enricko/Calculator-Rebuild): Independent native macOS calculator in Swift and SwiftUI rebuilt from a static study of Apple Calculator 12.0.
