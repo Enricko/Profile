@@ -10,26 +10,63 @@
 
 export const PROJECTS = [
   {
+    id: 'rast',
+    name: 'RAST',
+    group: 'public',
+    status: 'live',
+    category: 'Self-hosted web desktop',
+    featured: true,
+    summary:
+      'Resource Administration & Storage Toolkit: turns any Linux server into a fast, self-hosted web desktop shipped as a single Rust binary (~18 MiB idle RAM).',
+    highlights: [
+      'Single Rust + Axum binary with embedded frontend assets and SQLite — no Node.js or external DB on the host',
+      'Multi-window web desktop for File Station, Docker Compose stacks, live resource metrics, backups, and terminals',
+      'Signed Package Center catalog, NAS-style permissions, and live SSE sync across sessions and devices',
+    ],
+    image: {
+      src: '/projects/rast-desktop.webp',
+      width: 1280,
+      height: 800,
+      alt: 'RAST dark-theme web desktop showing windowed File Station, Resource Monitor, and taskbar on a Linux server.',
+      caption: 'Screenshot of the real RAST web desktop in dark theme.',
+    },
+    tags: ['Rust', 'Axum', 'SQLite', 'Docker', 'SSE'],
+    links: {
+      live: 'https://desktop.lufria.tech',
+      code: 'https://github.com/Enricko/rast',
+    },
+  },
+  {
+    id: 'desktop-remote',
+    name: 'Desktop Remote',
+    group: 'public',
+    status: 'open-source',
+    category: 'Windows remote desktop',
+    summary:
+      'Single-executable 100% Rust Windows Remote Desktop Host with browser streaming (DXGI/GDI), PC audio, two-way voice/chat, 1-click RDP, and embedded Cloudflare Tunnel.',
+    flow: [
+      { label: 'DXGI / GDI capture' },
+      { label: 'Adaptive LFT1 stream' },
+      { label: 'Cloudflare Tunnel' },
+      { label: 'Browser client' },
+    ],
+    tags: ['Rust', 'DXGI', 'WebSocket', 'Argon2id', 'Cloudflare Tunnel'],
+    links: { code: 'https://github.com/Enricko/desktop-remote' },
+  },
+  {
     id: 'lufria-monitor',
     name: 'Lufria Monitor',
     group: 'public',
     status: 'open-source',
     category: 'Self-hosted infrastructure',
-    featured: true,
     summary:
-      'Monitoring dashboard for a Linux home server: live hardware stats, electricity use in kWh and Rupiah, passkey sign-in and a browser terminal.',
-    highlights: [
-      'Live stats over WebSocket every second, with 400 days of per-minute history',
-      'Power split by component and priced with PLN tariff presets',
-      'Passkey-only sign-in and a multi-tab terminal in the browser',
+      'Monitoring dashboard for a Linux home server: live hardware stats over WebSocket, 400 days of history, electricity cost in kWh & Rupiah, passkey sign-in, and a browser terminal.',
+    flow: [
+      { label: 'Linux sensors' },
+      { label: 'WebSocket stream' },
+      { label: 'SQLite history' },
+      { label: 'Passkey dashboard' },
     ],
-    image: {
-      src: '/projects/lufria-monitor.webp',
-      width: 1280,
-      height: 800,
-      alt: 'Lufria Monitor overview: CPU, memory, temperature, GPU and power cards above a live CPU and memory chart.',
-      caption: 'Screenshot of the real build with sample data.',
-    },
     tags: ['FastAPI', 'React', 'TypeScript', 'SQLite', 'WebSocket'],
     links: { code: 'https://github.com/Enricko/lufria-monitor' },
   },
@@ -49,26 +86,6 @@ export const PROJECTS = [
     ],
     tags: ['Swift', 'SwiftUI', 'XCTest'],
     links: { code: 'https://github.com/Enricko/Calculator-Rebuild' },
-  },
-  {
-    id: 'hematcuy',
-    name: 'HematCuy',
-    group: 'public',
-    // hematcuy.lufria.tech has no tunnel route after the server migration (404).
-    // Switch back to status 'live' and add links.live once it is redeployed.
-    status: 'offline',
-    category: 'Public platform',
-    summary:
-      'Real-time price and deal aggregator for groceries, tech and essentials, with official platform deep links and WAF-resilient catalog indexing.',
-    flow: [
-      { label: 'Platform catalogs' },
-      { label: 'Resilient indexer' },
-      { label: 'Redis cache' },
-      { label: 'Official deep links' },
-    ],
-    tags: ['FastAPI', 'React', 'Redis', 'Tailwind'],
-    note: 'Offline since a server migration.',
-    links: {},
   },
   {
     id: 'saba-jogja',

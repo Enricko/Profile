@@ -8,17 +8,17 @@ const PILLARS = [
   {
     icon: <Code2 size={19} />,
     title: 'Web & API Architecture',
-    description: 'Engineering responsive, resilient web apps using React, TypeScript, FastAPI, and Laravel with optimized database schemas.',
+    description: 'Engineering responsive, resilient web apps and server backends using Rust (Axum), React, TypeScript, FastAPI, and Laravel.',
   },
   {
     icon: <Smartphone size={19} />,
-    title: 'Cross-Platform Applications',
-    description: 'Crafting responsive mobile applications (Flutter) and desktop software (Electron) with offline persistence and background tasks.',
+    title: 'Native & Cross-Platform Apps',
+    description: 'Crafting single-binary Rust Windows hosts, native SwiftUI macOS apps, and cross-platform Flutter mobile software.',
   },
   {
     icon: <Terminal size={19} />,
-    title: 'Systems & Real-Time Engines',
-    description: 'Developing high-throughput media pipelines (NVENC), WebSocket market signal feeds, and Redis-cached aggregators.',
+    title: 'Self-Hosted Systems & Real-Time',
+    description: 'Building lightweight self-hosted Linux tooling, adaptive remote-desktop streams, GPU NVENC pipelines, and live WebSocket telemetry.',
   },
 ];
 
@@ -70,9 +70,9 @@ export default function About() {
               mobile, and desktop environments.
             </p>
             <p>
-              From architecting high-throughput media pipelines with GPU hardware acceleration, to engineering
-              real-time financial advisory systems and enterprise payroll calculators, I bridge system-level
-              rigor with polished frontends. I prefer intentional, high-density interfaces that respect the
+              From single-binary Rust web desktops and low-latency remote desktop hosts, to GPU-accelerated
+              media pipelines and real-time operational telemetry, I bridge system-level rigor with
+              polished interfaces. I prefer intentional, high-density interfaces that respect the
               user's attention over generic clutter.
             </p>
 

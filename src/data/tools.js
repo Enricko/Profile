@@ -5,10 +5,14 @@
 // Lucide glyph (Icon). Never hotlink random images from the internet.
 
 export const LANGUAGES = [
+  { name: 'Rust',         icon: '/logos/rust.svg',       category: 'backend',  role: 'Systems & Native Apps' },
+  { name: 'Go',           icon: '/logos/go.svg',         category: 'backend',  role: 'Low-Latency Services' },
+  { name: 'TypeScript',   icon: '/logos/typescript.svg', category: 'language', role: 'Typed SuperSet' },
+  { name: 'Python',       icon: '/logos/python.svg',     category: 'backend',  role: 'Data & APIs' },
+  { name: 'Swift',        icon: '/logos/swift.svg',      category: 'desktop',  role: 'Native macOS' },
   { name: 'React',        icon: '/logos/react.svg',      category: 'frontend', role: 'UI Library' },
   { name: 'Vite',         icon: '/logos/vite.svg',       category: 'frontend', role: 'Build Tool' },
   { name: 'JavaScript',   icon: '/logos/javascript.svg', category: 'language', role: 'Core Language' },
-  { name: 'TypeScript',   icon: '/logos/typescript.svg', category: 'language', role: 'Typed SuperSet' },
   { name: 'CSS3',         icon: '/logos/css3.svg',       category: 'frontend', role: 'Styling & Tokens' },
   { name: 'Tailwind CSS', icon: '/logos/tailwindcss.svg',category: 'frontend', role: 'Utility Framework' },
   { name: 'Vue.js',       icon: '/logos/vuedotjs.svg',   category: 'frontend', role: 'Progressive UI' },
@@ -16,8 +20,6 @@ export const LANGUAGES = [
   { name: 'Electron',     icon: '/logos/electron.svg',   category: 'desktop',  role: 'Desktop Runtime' },
   { name: 'Laravel',      icon: '/logos/laravel.svg',    category: 'backend',  role: 'Full-Stack PHP' },
   { name: 'PHP',          icon: '/logos/php.svg',        category: 'language', role: 'Backend Engine' },
-  { name: 'Python',       icon: '/logos/python.svg',     category: 'backend',  role: 'Data & APIs' },
-  { name: 'Go',           icon: '/logos/go.svg',         category: 'backend',  role: 'Low-Latency Services' },
   { name: 'Node.js',      icon: '/logos/nodedotjs.svg',  category: 'backend',  role: 'Runtime & Tools' },
   { name: 'MySQL',        icon: '/logos/mysql.svg',      category: 'database', role: 'Relational DB' },
   { name: 'PostgreSQL',   icon: '/logos/postgresql.svg', category: 'database', role: 'Enterprise SQL' },

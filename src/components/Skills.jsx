@@ -17,8 +17,8 @@ export default function Skills() {
   const filteredLanguages = LANGUAGES.filter((s) => {
     if (activeCategory === 'all') return true;
     if (activeCategory === 'frontend') return s.category === 'frontend' || (s.category === 'language' && ['JavaScript', 'TypeScript'].includes(s.name));
-    if (activeCategory === 'backend') return s.category === 'backend' || (s.category === 'language' && ['PHP', 'Python', 'Go'].includes(s.name));
-    if (activeCategory === 'mobile-desktop') return s.category === 'mobile' || s.category === 'desktop';
+    if (activeCategory === 'backend') return s.category === 'backend' || (s.category === 'language' && ['PHP', 'Python', 'Go', 'Rust'].includes(s.name));
+    if (activeCategory === 'mobile-desktop') return s.category === 'mobile' || s.category === 'desktop' || s.name === 'Rust';
     if (activeCategory === 'database') return s.category === 'database';
     return true;
   });

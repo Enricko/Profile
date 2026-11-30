@@ -295,7 +295,7 @@ export default function Projects() {
           <FaGithub size={18} aria-hidden="true" />
           <span>
             <strong>More on GitHub</strong>
-            <span className="projects-more-desc">Flutter apps, games, API templates and experiments.</span>
+            <span className="projects-more-desc">Rust systems, self-hosted tools, native desktop apps, and experiments.</span>
           </span>
           <ArrowUpRight size={16} className="projects-more-arrow" aria-hidden="true" />
         </a>
