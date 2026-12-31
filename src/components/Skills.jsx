@@ -27,7 +27,7 @@ export default function Skills() {
     <section id="skills" className="skills">
       <div className="container">
         <SectionHead
-          index="04"
+          index="05"
           label="Stack"
           title={<>Tools of the <em>trade</em></>}
         >

@@ -5,6 +5,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
+import Hosted from './components/Hosted'
 import Skills from './components/Skills'
 import Effects from './components/Effects'
 
@@ -84,6 +85,7 @@ function App() {
         <About />
         <Experience />
         <Projects />
+        <Hosted />
         <Skills />
         <Suspense fallback={null}>
           <Education />

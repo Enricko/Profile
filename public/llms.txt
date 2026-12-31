@@ -10,6 +10,10 @@
 - [Calculator Rebuild](https://github.com/Enricko/Calculator-Rebuild): Independent native macOS calculator in Swift and SwiftUI rebuilt from a static study of Apple Calculator 12.0.
 - [Lufria.tech Portfolio](https://github.com/Enricko/Profile): Personal portfolio website built with React 19 and Vite at [lufria.tech](https://lufria.tech).
 
+## Hosted
+
+- [Hosted by Enricko](https://lufria.tech/#hosted): things anyone can open and use in the browser.
+
 ## Links
 
 - [Website](https://lufria.tech/)

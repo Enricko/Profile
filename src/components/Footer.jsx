@@ -7,6 +7,7 @@ const NAV = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
+  { href: '#hosted', label: 'Hosted' },
   { href: '#skills', label: 'Stack' },
   { href: '#education', label: 'Education' },
   { href: '#contact', label: 'Contact' },

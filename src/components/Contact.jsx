@@ -33,7 +33,7 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="container">
         <SectionHead
-          index="07"
+          index="08"
           label="Contact"
           title={<>Have something in mind? <em>Let's talk.</em></>}
         >
