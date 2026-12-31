@@ -13,6 +13,7 @@
 ## Hosted
 
 - [Hosted by Enricko](https://lufria.tech/#hosted): things anyone can open and use in the browser.
+- [Pixel Year](https://git-wrapper-2026.lufria.tech): any GitHub username's 2026 as a pixel art story, with music, to watch, share or download.
 
 ## Links
 

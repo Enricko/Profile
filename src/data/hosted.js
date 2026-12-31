@@ -17,20 +17,20 @@ export const HOSTED = [
   {
     id: 'pixel-year',
     name: 'Pixel Year',
-    url: null,
+    url: 'https://git-wrapper-2026.lufria.tech',
     category: 'GitHub year in review',
     summary:
       'Type a GitHub username and watch its year play as a pixel art story, from the biggest month to the busiest day.',
     highlights: [
-      'Every day is a lit window, the longest streak is a sky of lanterns, and the busiest day is a volcano',
+      'Every day is a lit window, every month a tree, the longest streak a sky of lanterns, and the busiest day a volcano with a surprise',
       'Works for any GitHub username, with nothing to install or sign up for',
-      'Pictures to save and share, sized for stories and posts',
+      'Download it as a video with music or as pictures, portrait or landscape',
     ],
     image: {
       src: '/previews/pixel-year.webp',
       width: 1224,
       height: 765,
-      alt: 'Two Pixel Year screens: a white cat fox sitting on a big golden 2026 in front of a volcano at dusk, and the busiest day of the year, September 19, as the volcano erupting.',
+      alt: 'Two Pixel Year screens: a garden with a tree for each month, where the biggest month, December, blossoms pink in front of the moon beside a white cat fox, and the busiest day, September 19, as a volcano with a cat made of lava looking out of it.',
     },
   },
 ];
