@@ -91,7 +91,7 @@ export default function Education() {
     <section id="education" className="education">
       <div className="container">
         <SectionHead
-          index="05"
+          index="06"
           label="Education"
           title={<>Education &amp; <em>credentials</em></>}
         />

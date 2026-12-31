@@ -1,0 +1,101 @@
+/* One entry fills the row, picture beside the words. From two on they sit two
+   by two, picture on top. */
+.hosted-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.hosted-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1.75rem;
+  padding: 1.25rem 1.25rem 1.6rem;
+}
+.hosted-card:only-child {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-rows: auto;
+  gap: 2.25rem;
+  align-items: center;
+  padding: 1.25rem 2rem 1.25rem 1.25rem;
+}
+
+.hosted-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.hosted-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.hosted-status { margin-bottom: 1.4rem; font-size: 0.75rem; padding: 0.22rem 0.6rem; }
+.hosted-category {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.hosted-name {
+  margin: 0.4rem 0 0.75rem;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  letter-spacing: -0.035em;
+}
+.hosted-summary {
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.hosted-highlights {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+  list-style: none;
+}
+.hosted-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.hosted-highlights svg { flex-shrink: 0; margin-top: 0.15rem; color: var(--accent); }
+
+.hosted-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+.hosted-action .btn:hover svg { transform: translate(2px, -2px); }
+.hosted-address {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+.hosted-soon { color: var(--text-dim); font-size: 0.88rem; }
+
+@media (max-width: 960px) {
+  .hosted-card:only-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding: 1.25rem 1.25rem 1.6rem;
+  }
+  .hosted-body { padding: 0 0.35rem; }
+}
+
+@media (max-width: 760px) {
+  .hosted-grid { grid-template-columns: minmax(0, 1fr); }
+}

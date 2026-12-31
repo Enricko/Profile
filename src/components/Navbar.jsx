@@ -8,6 +8,7 @@ const LINKS = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'hosted', label: 'Hosted' },
   { id: 'skills', label: 'Stack' },
   { id: 'education', label: 'Education' },
   { id: 'contributions', label: 'Open Source' },

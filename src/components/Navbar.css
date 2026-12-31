@@ -135,6 +135,13 @@
 
 .mobile-toggle { display: none; border-color: var(--border-strong); }
 
+/* Eight links are a tight fit just above the drawer's width */
+@media (min-width: 961px) and (max-width: 1080px) {
+  .nav-container { gap: 1rem; }
+  .nav-links a { padding: 0.45rem 0.5rem; font-size: 0.85rem; }
+  .brand-sub { display: none; }
+}
+
 /* Mobile drawer ---------------------------------------------------------- */
 @media (max-width: 960px) {
   .mobile-toggle { display: grid; }

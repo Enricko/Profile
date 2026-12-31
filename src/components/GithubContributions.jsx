@@ -185,7 +185,7 @@ export default function GithubContributions() {
     <section id="contributions" className="contributions">
       <div className="container">
         <SectionHead
-          index="06"
+          index="07"
           label="Open Source"
           title={<>Building in the <em>open</em></>}
         >
