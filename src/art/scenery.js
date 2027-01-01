@@ -4,6 +4,8 @@
 
 import { bayer, hex, mix, random } from './canvas.js';
 
+const packed = (c) => (typeof c === 'string' ? hex(c) : c);
+
 export const SKIES = { // top to horizon
   dusk: ['#241a4f', '#46286c', '#7d3a7c', '#c4567a', '#f08463', '#ffc27a'],
   evening: ['#141640', '#262661', '#47337d', '#7a438d', '#b85c8a', '#e98a7c'],
@@ -17,7 +19,7 @@ export const SKIES = { // top to horizon
 
 /** A dithered gradient from the top down to y1. */
 export function sky(c, stops, y1 = c.h, y0 = 0) {
-  const n = stops.length - 1, cs = stops.map(hex), sub = 3, ramp = [];
+  const n = stops.length - 1, cs = stops.map(packed), sub = 3, ramp = [];
   for (let i = 0; i < n; i++) for (let k = 0; k < sub; k++) ramp.push(mix(cs[i], cs[i + 1], k / sub));
   ramp.push(cs[n]);
   for (let y = Math.max(0, y0); y < Math.min(c.h, y1); y++) {
@@ -116,7 +118,7 @@ export function plume(c, x, y, t, { size = 1, color = '#cfc6dd', shade = '#9a8fb
 
 /** Rolling ground across the whole width; returns the height function. */
 export function ridge(c, base, { rise = 14, wave = 60, seed = 1, color, edge = null, rough = 0 }) {
-  const rnd = random(seed), a = rnd() * 9, b = rnd() * 9, col = hex(color), top = edge && hex(edge);
+  const rnd = random(seed), a = rnd() * 9, b = rnd() * 9, col = packed(color), top = edge && packed(edge);
   const at = (x) => base - rise * (0.55 + 0.32 * Math.sin(x / wave + a) + 0.16 * Math.sin(x / (wave * 0.37) + b)) - (rough ? Math.abs(Math.sin(x * 0.9 + a) * Math.sin(x * 0.37 + b)) * rough : 0);
   for (let x = 0; x < c.w; x++) {
     const y = Math.round(at(x));

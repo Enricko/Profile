@@ -10,11 +10,11 @@ export default function Footer() {
       <Scene make={morning} />
       <div className="footer-ground">
         <div className="wrap">
-          <p>Good morning. That was one night in Yogyakarta.</p>
+          <p>Good morning from Yogyakarta. The hours went by quickly.</p>
           <p className="footer-links">
             <a href={LINKS.github} target="_blank" rel="noreferrer"><Icon name="github" /> GitHub</a>
             <a href={LINKS.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" /> LinkedIn</a>
-            <a href="#home"><Icon name="up" /> Back to the evening</a>
+            <a href="#home"><Icon name="up" /> Back to the top</a>
           </p>
           <p>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> {NAME}</p>
         </div>

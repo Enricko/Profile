@@ -4,7 +4,7 @@ import { starfield } from './scenery.js';
 
 /** A heap of cloud, flat below. `from` is where the light comes from, [x, y]. */
 export function billow(c, x, y, w, { light, main, shade }, seed = 1, from = [-0.6, 0.55]) {
-  const rnd = random(seed), n = Math.max(4, Math.round(w / 8)), lumps = [], tones = [shade, main, light].map(hex);
+  const rnd = random(seed), n = Math.max(4, Math.round(w / 8)), lumps = [], tones = [shade, main, light].map((k) => (typeof k === 'string' ? hex(k) : k));
   for (let i = 0; i < n; i++) {
     const u = (i + 0.5) / n, r = (0.3 + 0.7 * Math.sin(Math.PI * u) ** 0.9) * w * 0.15 * (0.7 + rnd() * 0.6) + 1.5;
     lumps.push([x + u * w, y - r * 0.55, r]);

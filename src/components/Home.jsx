@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CV, LINKS } from '../data/profile.js';
 import { home } from '../art/scenes/home.js';
 import { weeksOf } from '../art/weeks.js';
+import { useYogyaTime } from '../lib/useHours.js';
 import { useContributions } from '../lib/useContributions.js';
 import { pixel } from '../lib/pixel.js';
 import Icon from './Icon.jsx';
@@ -14,11 +15,11 @@ const LINES = [
   'The smoke up there is Merapi. It does that.',
   'The white tower is Tugu Jogja, right in the middle of town.',
   'Every building is one week on GitHub. The tall ones were busy weeks.',
-  'Scroll down, the night is just starting.',
+  'Scroll down and the hours go by.',
 ];
 
 export default function Home() {
-  const { days } = useContributions();
+  const { days } = useContributions(), time = useYogyaTime();
   const options = useMemo(() => ({ weeks: weeksOf(days) }), [days]);
   const input = useRef({ x: null }), cat = useRef(null), now = useRef(0), idle = useRef(0), scene = useRef(null);
   const [line, setLine] = useState(-1);
@@ -77,7 +78,7 @@ export default function Home() {
         </ul>
       </div>
 
-      <p className="home-note">The city is my last year on GitHub: one building a week, one window a day.</p>
+      <p className="home-note">Yogyakarta right now{time && `, ${time}`}. Every building is a week on my GitHub<span className="home-more">, every window a day</span>.</p>
     </section>
   );
 }

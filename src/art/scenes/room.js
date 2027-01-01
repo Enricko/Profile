@@ -1,7 +1,8 @@
 // The attic under that roof: a desk with too many screens, and the cat at work.
 import { Canvas, mix, random } from '../canvas.js';
 import { cone } from '../places.js';
-import { SKIES, moon, sky, volcano } from '../scenery.js';
+import { daylight } from '../daylight.js';
+import { moon, sky, volcano } from '../scenery.js';
 import { sitting } from '../cat.js';
 
 export const WALL = '#3a2130';
@@ -39,12 +40,14 @@ function shelf(c, x, base, w, h) {
   }
 }
 
-function pane(c, x, y, w, h) {
-  const v = new Canvas(w, h);
-  sky(v, SKIES.evening, h + 8);
-  for (const [sx, sy] of [[5, 6], [14, 11], [33, 5], [41, 15], [25, 9], [8, 21], [48, 8]]) v.dot(sx % w, sy % h, '#fff4d6');
-  moon(v, w * 0.76, h * 0.26, 6);
-  volcano(v, w * 0.38, h + 4, h * 0.62, { light: '#6f5a9a', main: '#4d3f7a', shade: '#37305f', dark: '#282450' });
+function pane(c, x, y, w, h, hour) {
+  const v = new Canvas(w, h), light = daylight(hour), at = (p) => [w * (0.1 + 0.8 * p.x), h * (0.94 - 0.74 * p.up)];
+  sky(v, light.sky, h + 8);
+  if (light.dark > 0.3) for (const [sx, sy] of [[5, 6], [14, 11], [33, 5], [41, 15], [25, 9], [8, 21], [48, 8]]) v.dot(sx % w, sy % h, '#fff4d6');
+  if (light.sun) { const [sx, sy] = at(light.sun); v.glow(sx, sy, 20, '#fff3b8', 0.5, 4).disc(sx, sy, 5, '#fff3b8'); }
+  if (light.moon) moon(v, ...at(light.moon), 6);
+  const [p0, p1, p2, p3] = light.peak;
+  volcano(v, w * 0.38, h + 4, h * 0.62, { light: p0, main: p1, shade: p2, dark: p3, lit: light.east ? 1 : -1 });
   c.rect(x - 4, y - 4, w + 8, h + 8, WOOD.shade).rect(x - 4, y - 4, w + 8, 1, WOOD.light).rect(x - 4, y - 4, 1, h + 8, WOOD.light).paste(v, x, y);
   c.rect(x + w / 2 - 1, y, 2, h, WOOD.main).rect(x, y + h / 2 - 1, w, 2, WOOD.main).rect(x - 7, y + h + 3, w + 14, 4, WOOD.main).rect(x - 7, y + h + 3, w + 14, 1, WOOD.light);
   for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { // curtains, tied at the sides
@@ -89,7 +92,7 @@ function rack(c, x, base, h, t) {
 export function room(w, h) {
   const wide = w > 260, floor = h - 24, far = new Canvas(w, h), mid = Math.round(wide ? w * 0.52 : w * 0.44), half = wide ? 62 : 42;
   planks(far, floor);
-  if (wide) { shelf(far, Math.round(w * 0.05), floor, 58, 84); pane(far, Math.round(w * 0.235), floor - 88, 54, 52); }
+  if (wide) shelf(far, Math.round(w * 0.05), floor, 58, 84);
   const desk = floor - 32, lampAt = mid + half - 10;
   // the desk
   far.rect(mid - half, desk, half * 2, 5, WOOD.light).rect(mid - half, desk + 4, half * 2, 2, WOOD.dark);
@@ -105,8 +108,11 @@ export function room(w, h) {
     far.rect(bx - 3, by - 3, 34, 2, '#e0a33f');
     for (let y = 0; y < 50; y++) for (let x = 0; x < 28; x++) { const u = (x + y) % 14, v = (x - y + 70) % 14; far.dot(bx + x, by + y, y > 46 && x % 3 === 0 ? '#3a2130' : u < 2 || v < 2 ? '#d9a566' : u === 7 && v === 7 ? '#fff0cf' : Math.abs(u - 7) + Math.abs(v - 7) < 4 ? '#9a5a3a' : '#5a3026'); }
   }
+  let drawn = null;
   return {
-    paint(c, t) {
+    paint(c, t, { hour = 19 } = {}) {
+      const now = Math.round(hour * 2) / 2;
+      if (wide && now !== drawn) { pane(far, Math.round(w * 0.235), floor - 88, 54, 52, now); drawn = now; }
       c.copy(far);
       if (wide) { screen(c, mid - 49, desk - 23, 27, 16, 'map', t); screen(c, mid - 16, desk - 29, 34, 22, 'code', t); screen(c, mid + 24, desk - 21, 20, 14, 'chart', t); rack(c, Math.round(w * 0.715), floor, 66, t); }
       else { screen(c, mid - 31, desk - 29, 36, 22, 'code', t); screen(c, mid + 11, desk - 21, 20, 14, 'map', t); rack(c, w - 34, floor, 58, t); }
