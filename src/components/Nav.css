@@ -1,9 +1,13 @@
 .bar { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--bar); display: flex; align-items: center; gap: 18px; padding: 0 20px; background: var(--night); box-shadow: 0 3px #352a63; }
 .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--cream); text-decoration: none; }
-.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; padding: 0 0 2px 2px; background: #b83a46; color: #fff; box-shadow: inset 0 3px #ff8a7a, inset 0 -3px #86283d; }
+/* the cat-fox looks over the edge of the bar; its picture stands in until it can blink */
+.brand { align-self: stretch; }
+.brand-mark { --px: 2px; align-self: flex-end; position: relative; width: 56px; height: 52px; background: url('/logo.svg') center / 100% 100% no-repeat; }
 .hours { display: flex; align-items: center; gap: 12px; }
 .hours .hours-sky { position: relative; inset: auto; width: 144px; height: 42px; }
-.hours-time { min-width: 52px; color: var(--soft); }
+.hours-time { min-width: 50px; color: var(--soft); white-space: nowrap; }
+.hours-zone { display: none; }
+@media (min-width: 480px) and (max-width: 1239px), (min-width: 1400px) { .hours-zone { display: inline; } .hours-time { min-width: 88px; } }
 .links { display: none; margin-left: auto; gap: 2px; }
 .links a { display: flex; align-items: center; min-height: 44px; padding: 0 8px 2px; color: var(--cream); text-decoration: none; white-space: nowrap; }
 .links a:hover { color: var(--lamp); }
@@ -31,5 +35,5 @@
 
 @media (min-width: 1240px) and (max-width: 1399px) { .hours .hours-sky { width: 96px; } }
 @media (min-width: 1240px) { .links { display: flex; } .bar-tools { display: block; } .menu-button { display: none; } }
-@media (max-width: 350px) { .brand > span:last-child { display: none; } }
+@media (max-width: 380px) { .brand-name { display: none; } }
 @media (max-width: 420px) { .bar { gap: 14px; padding: 0 12px; } .hours .hours-sky { width: 96px; } }

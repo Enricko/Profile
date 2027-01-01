@@ -30,6 +30,9 @@ function start() {
 /** Paint now, for when something other than time has changed. */
 export const poke = (paint) => { if (!running && painters.has(paint)) paint(time || REST, true); };
 
+/** The same for every picture on screen. */
+export const pokeAll = () => { if (!running) for (const paint of painters) paint(time || REST, true); };
+
 export function join(paint) {
   painters.add(paint);
   if (running) paint(time, false); else start();

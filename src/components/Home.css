@@ -1,4 +1,8 @@
-.home { position: relative; min-height: max(100svh, 680px); display: flex; flex-direction: column; background: linear-gradient(#17123a, #3a2162 50%, #a94b76 76%, #e0735f 84%, #57294a 90%); }
+.home { position: relative; min-height: max(100svh, 680px); display: flex; flex-direction: column; background: linear-gradient(var(--sky), var(--roof) 90%); --sky: #17123a, #3a2162 50%, #8a3f76 72%, #f09060 86%; --roof: #57294a; }
+/* the hour in Yogyakarta, set by index.html before anything is drawn */
+[data-sky='night'] .home { --sky: #070a22, #182563 50%, #6f7fa6 86%; --roof: #241d42; }
+[data-sky='dawn'] .home { --sky: #18224f, #6f8cbc 50%, #ffd5a0 86%; --roof: #50323f; }
+[data-sky='day'] .home { --sky: #1f5fac, #569ad6 50%, #c8e0f2 86%; --roof: #7d3f3c; }
 .home-stage { position: absolute; inset: 0; overflow: hidden; }
 .home-words { padding-top: calc(var(--bar) + 28px); padding-bottom: 316px; pointer-events: none; }
 .home-words :is(a, .visits) { pointer-events: auto; }
@@ -15,6 +19,7 @@
 .home-facts a { color: var(--cream); }
 .home-facts a:hover { color: var(--lamp); }
 .home-note { position: absolute; left: 20px; right: 20px; bottom: 14px; max-width: none; color: var(--cream); text-shadow: 0 2px #3a1a38, 2px 0 #3a1a38, -2px 0 #3a1a38, 0 -2px #3a1a38, 2px 2px #3a1a38, -2px 2px #3a1a38, 2px -2px #3a1a38, -2px -2px #3a1a38; pointer-events: none; }
+@media (max-width: 599px) { .home-more { display: none; } }
 
 .cat-spot { position: absolute; left: 0; top: 0; width: 84px; height: 102px; will-change: transform; }
 .cat { position: absolute; inset: 0; width: 100%; height: 100%; }

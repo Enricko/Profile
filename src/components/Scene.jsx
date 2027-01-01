@@ -4,13 +4,14 @@ import { aside, weather } from '../art/weather.js';
 import { pixel } from '../lib/pixel.js';
 import { settings, useSettings } from '../lib/settings.js';
 import { join, poke } from '../lib/ticker.js';
+import { now } from '../lib/useHours.js';
 
 /**
  * A moving pixel picture that fills its box.
  *
  * make:    (width, height, options) => { paint(canvas, seconds, input) }, from src/art
  * options: what make needs to know; a new object draws the picture anew
- * input:   a ref whose current value goes to paint() every frame
+ * input:   a ref whose current value goes to paint() every frame, with the hour of the page
  * open:    an open sky, so the weather shows, except over [data-words] in the same section
  * after:   called with the picture and the seconds after every frame
  * onMake:  called with the picture and its canvas when it is drawn anew
@@ -26,7 +27,7 @@ export default function Scene({ make, options, input, open = false, after, class
 
     const paint = (t, still) => {
       if (!scene) return;
-      scene.paint(art, t, { ...input?.current, still });
+      scene.paint(art, t, { hour: now.hour, ...input?.current, still });
       if (open && !(still && matchMedia('(prefers-reduced-motion: reduce)').matches)) aside(art, words, () => weather(art, t, settings().weather));
       g.putImageData(image, 0, 0);
       later.current.after?.(scene, t);

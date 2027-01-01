@@ -44,6 +44,7 @@ export function lamp(c, x, base, H = 38, { on = true, post = '#1f4a50', light = 
 }
 
 /** Clay roof tiles over the whole width from y0 down, with a ridge on top. */
+/** colors: face, light, dark, ridge, shine. */
 export function tiles(c, y0, h, { face = '#8a4352', light = '#b9636a', dark = '#57294a', ridge = '#c97a6c', shine = '#f0a58a' } = {}) {
   for (let y = y0; y < y0 + h; y++) {
     const j = y - y0, row = Math.floor(j / 6), in6 = j % 6, off = (row % 2) * 4;

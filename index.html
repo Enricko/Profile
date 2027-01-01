@@ -3,11 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=pixel-1" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#140f2b" />
     <link rel="preload" href="/fonts/lufria-pixel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/lufria-pixel-title.woff2" as="font" type="font/woff2" crossorigin />
-    <script>try { if (JSON.parse(localStorage.getItem('lufria:settings:v1') || '{}').plain === true) document.documentElement.classList.add('plain') } catch { /* pixel letters then */ }</script>
+    <script>
+      // before anything is drawn: the letters a visitor chose, and the sky over Yogyakarta (UTC+7)
+      try { if (JSON.parse(localStorage.getItem('lufria:settings:v1') || '{}').plain === true) document.documentElement.classList.add('plain') } catch { /* pixel letters then */ }
+      (function (h) { document.documentElement.dataset.sky = h < 4.6 || h >= 18.9 ? 'night' : h < 6.2 ? 'dawn' : h < 16.4 ? 'day' : 'dusk' })((Date.now() / 36e5 + 7) % 24)
+    </script>
 
     <title>Enricko Putra Hartono, Software Engineer</title>
     <meta

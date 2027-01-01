@@ -20,6 +20,9 @@ export function sleeping(c, x, y, t) {
   c.sprite(Math.round(x) - 21, Math.round(y) - rows.length, rows, CAT);
 }
 
+/** The logo: its head over an edge, 28 x 26. Everything around it stays clear. */
+export const head = (w, h) => ({ paint(c, t) { c.clear().sprite(Math.round((w - 28) / 2), h - 26, (shut(t) ? POSES.SHUT : POSES.SIT).slice(0, 26), CAT); } });
+
 /** The large portrait, 96 x 96. */
 export function portrait(c, x, y, t) {
   const colors = { ...FACE, '.': undefined };

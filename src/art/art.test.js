@@ -9,6 +9,7 @@ import { PROJECTS, PROJECT_FILTERS } from '../data/projects.js';
 import { LANGUAGES, LANGUAGE_FILTERS, TOOLS, TOOL_GROUPS, belongs } from '../data/tools.js';
 import { BIG, BODY, Canvas } from './canvas.js';
 import { COVER, COVERS, cover } from './covers.js';
+import { daylight, skyName } from './daylight.js';
 import { beach } from './scenes/beach.js';
 import { skyClock } from './scenes/clock.js';
 import { dawn, fields, terraces } from './scenes/fields.js';
@@ -28,8 +29,21 @@ const SCENES = { home, room, sea, market, temple, dawn, fields, beach, morning, 
 for (const [name, make] of Object.entries(SCENES)) test(`${name} paints every pixel, at every size and hour`, () => {
   for (const [w, h] of [[480, 290], [107, 240], [640, 360], [273, 367]]) for (const options of [{ weeks, stops }, {}]) {
     const scene = make(w, h, options), c = new Canvas(w, h);
-    for (const t of [0, 2.6, 61.3]) { scene.paint(c, t, { x: 40, to: 200, hour: 18 + t / 5, pick: weeks.length && options.weeks ? [3, 2] : null }); assert.ok(c.px.every((p) => p >>> 24 === 255), `${w} x ${h} at ${t}`); }
+    for (const t of [0, 2.6, 61.3]) { scene.paint(c, t, { x: 40, to: 200, hour: [22, 5.5, 12][[0, 2.6, 61.3].indexOf(t)], pick: weeks.length && options.weeks ? [3, 2] : null }); assert.ok(c.px.every((p) => p >>> 24 === 255), `${w} x ${h} at ${t}`); }
   }
+});
+
+test('the light changes gently around the clock', () => {
+  const bright = (c) => { const n = typeof c === 'string' ? parseInt(c.slice(1), 16) : c; return (n & 255) + ((n >> 8) & 255) + ((n >> 16) & 255); };
+  for (let h = 0; h < 24; h += 0.25) {
+    const a = daylight(h), b = daylight(h + 0.25);
+    assert.equal(a.sky.length, 9);
+    assert.ok(a.sky.every((c, i) => Math.abs(bright(c) - bright(b.sky[i])) < 190), `a jump at ${h}`);
+    assert.ok(!a.sun || a.dark < 0.9, `sun at ${h}`);
+    assert.ok({ day: a.dark < 0.06, night: a.dark > 0.75, dawn: a.dark < 1, dusk: a.dark < 0.95 }[skyName(h)], `${skyName(h)} at ${h}, dark ${a.dark}`);
+  }
+  assert.deepEqual(daylight(25.5), daylight(1.5));
+  assert.ok(bright(daylight(12).sky[0]) > bright(daylight(0).sky[0]) + 200);
 });
 
 test('every project has a cover that moves', () => {

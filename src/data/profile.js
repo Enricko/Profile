@@ -11,19 +11,21 @@ export const LINKS = {
   saweria: 'https://saweria.co/Lufria',
 };
 
-// The page is one night: `hour` is the time at each place, after midnight it
-// goes on counting (25.5 is half past one).
+// The page begins at the time it is in Yogyakarta and runs on from there (see
+// schedule() in src/lib/night.js). These are the hours if it is 17:45 now, and
+// after midnight they go on counting: 25.5 is half past one. What a `fixed` hour
+// shows only happens then, and `after` is the earliest hour that suits a place.
 export const PLACES = [
   { id: 'home', label: 'Start', hour: 17.75 },
   { id: 'about', label: 'About', hour: 19 },
   { id: 'experience', label: 'Experience', hour: 21 },
   { id: 'projects', label: 'Projects', hour: 22.5 },
-  { id: 'hosted', label: 'Hosted', hour: 23.5 },
+  { id: 'hosted', label: 'Hosted', hour: 23.5, after: 19 },
   { id: 'skills', label: 'Stack', hour: 25.5 },
-  { id: 'education', label: 'Education', hour: 28 },
-  { id: 'contributions', label: 'Open source', hour: 29.25 },
-  { id: 'contact', label: 'Contact', hour: 30 },
-  { id: 'end', label: 'End', hour: 31 },
+  { id: 'education', label: 'Education', hour: 28, fixed: true },
+  { id: 'contributions', label: 'Open source', hour: 29.25, fixed: true },
+  { id: 'contact', label: 'Contact', hour: 30, fixed: true },
+  { id: 'end', label: 'End', hour: 31, fixed: true },
 ];
 
 // Only claims backed by this page: roles in JOBS, credentials in CERTIFICATES.

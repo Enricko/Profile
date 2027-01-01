@@ -2,13 +2,15 @@
 
 [Website: lufria.tech](https://lufria.tech)
 
-Enricko Putra Hartono's portfolio, as pixel art. The page is one night in Yogyakarta: it starts on a roof at sunset, with Mount Merapi and Tugu Jogja behind the city, and ends on the beach at sunrise. Built with React 19 and Vite 8, without any other runtime package.
+Enricko Putra Hartono's portfolio, as pixel art. It starts on a roof in Yogyakarta at the time it is there right now, with Mount Merapi and Tugu Jogja in the light of that hour. As the page is scrolled the hours run on through the night, and it ends on the beach at sunrise. Built with React 19 and Vite 8, without any other runtime package.
 
 ## What is where
 
+The hours below are for a visit at 17:45. Until Prambanan they depend on when the page begins (`schedule()` in `src/lib/night.js`), and the last three are always the same. `src/art/daylight.js` has the colors of every hour.
+
 | Time | Place | Content |
 | --- | --- | --- |
-| 17:45 | A roof over the city | Introduction. The city is real data: one building a week, one window a day of the last year on GitHub |
+| now | A roof over the city | Introduction. The city is real data: one building a week, one window a day of the last year on GitHub |
 | 19:00 | The attic | About |
 | 21:00 | A sea chart | Experience. Every job is an island, and a ship sails from one to the next with the page |
 | 22:30 | A shelf of games | Projects |
@@ -50,7 +52,7 @@ All pictures are code: functions in `src/art` that paint a small canvas, which t
 | Tool | Makes |
 | --- | --- |
 | `node tools/snapshot.mjs` | The saved GitHub calendar, shown until the live one arrives |
-| `node tools/social.mjs` | The picture for shared links, and the tab icon |
+| `node tools/social.mjs` | The logo (`public/logo.svg`, `public/logo.png`), the tab icon, and the picture for shared links |
 | `node tools/logos.mjs` | `public/logos.png` from the official logos (needs Chrome) |
 | `python3 tools/mascots.py` | `public/mascots.png` from the mascot pictures (needs Pillow) |
 | `python3 tools/fonts.py` | The two pixel fonts (needs fonttools and brotli) |
