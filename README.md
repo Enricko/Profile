@@ -45,6 +45,16 @@ Everything the page says about jobs, schools, certificates and links is in `src/
 - **A hosted thing:** `src/data/hosted.js`, with its picture in `public/previews/`. While `url` is `null` the page says "Opening soon" and links nowhere.
 - **A language or tool:** `src/data/tools.js`, with its official logo in `tools/logos`, then run `tools/logos.mjs`.
 
+## The CVs
+
+There are two, with the same facts: a professional one and a pixel one, both in `public/cv`. They are made from the files above, so after a change there run:
+
+```sh
+CHROME=/usr/bin/google-chrome node tools/cv.mjs
+```
+
+`npm test` fails while that is forgotten. What only a CV needs (phone number, spoken languages) is in `cv/facts.js`, and the two designs are `cv/professional.js` and `cv/pixel.js`. The tool complains if something no longer fits on its page.
+
 ## How the pictures are drawn
 
 All pictures are code: functions in `src/art` that paint a small canvas, which the page shows three times as big. `src/components/Scene.jsx` puts one in the page, and `src/lib/ticker.js` moves the ones on screen at twelve frames a second. The drawing tools, the letters and the cat-fox come from [Pixel Year](https://github.com/Enricko/git-wrapper-pixel).
@@ -53,6 +63,7 @@ All pictures are code: functions in `src/art` that paint a small canvas, which t
 | --- | --- |
 | `node tools/snapshot.mjs` | The saved GitHub calendar, shown until the live one arrives |
 | `node tools/social.mjs` | The logo (`public/logo.svg`, `public/logo.png`), the tab icon, and the picture for shared links |
+| `node tools/cv.mjs` | Both CVs and their previews (needs Chrome) |
 | `node tools/logos.mjs` | `public/logos.png` from the official logos (needs Chrome) |
 | `python3 tools/mascots.py` | `public/mascots.png` from the mascot pictures (needs Pillow) |
 | `python3 tools/fonts.py` | The two pixel fonts (needs fonttools and brotli) |

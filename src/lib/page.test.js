@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { CERTIFICATES, CV, JOBS, NUMBERS, PLACES } from '../data/profile.js';
+import made from '../data/cv.json' with { type: 'json' };
+import { FACTS, STAMP } from '../../cv/facts.js';
+import { CERTIFICATES, CVS, JOBS, NUMBERS, PLACES } from '../data/profile.js';
 import { HOSTED } from '../data/hosted.js';
 import { PROJECTS } from '../data/projects.js';
+import { LANGUAGES, TOOLS } from '../data/tools.js';
 import { clock, hourAt, schedule, yogyaHour } from './night.js';
 import { FALLBACK_REPOS, best, ownRepos, showcase } from './repos.js';
 
@@ -49,8 +52,20 @@ test('the numbers match what the page shows', () => {
   assert.equal(value('certificates and awards'), String(CERTIFICATES.length));
 });
 
+test('the CVs are made from what the page says now', () => {
+  assert.equal(made.facts, STAMP, 'the facts have changed: run node tools/cv.mjs');
+});
+
+test('the CVs leave nothing out', () => {
+  const names = (list) => list.map((p) => p.name).sort(), all = [...PROJECTS, ...HOSTED.filter((h) => h.url)];
+  assert.deepEqual(names(FACTS.projects.flatMap((g) => g.items)), names(all));
+  assert.deepEqual(names(FACTS.skills.flatMap((g) => g.items)), names([...LANGUAGES, ...TOOLS]));
+  assert.equal(FACTS.jobs.length, JOBS.length);
+  assert.equal(FACTS.certificates.length, CERTIFICATES.length);
+});
+
 test('every file the page links to is there', () => {
-  const files = [CV, ...CERTIFICATES.map((c) => c.image), ...PROJECTS.map((p) => p.image?.src), ...HOSTED.map((h) => h.image.src), '/logos.png', '/mascots.png', '/og-image.png', '/favicon.svg', '/logo.svg', '/logo.png', '/fonts/lufria-pixel.woff2', '/fonts/lufria-pixel-title.woff2', '/llms.txt', '/sitemap.xml'];
+  const files = [...CVS.flatMap((cv) => [cv.url, cv.preview]), ...CERTIFICATES.map((c) => c.image), ...PROJECTS.map((p) => p.image?.src), ...HOSTED.map((h) => h.image.src), '/logos.png', '/mascots.png', '/og-image.png', '/favicon.svg', '/logo.svg', '/logo.png', '/fonts/lufria-pixel.woff2', '/fonts/lufria-pixel-title.woff2', '/llms.txt', '/sitemap.xml'];
   for (const f of files.filter(Boolean)) assert.ok(existsSync(new URL(`../../public${f.split('?')[0]}`, import.meta.url)), f);
 });
 

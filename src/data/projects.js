@@ -105,7 +105,7 @@ export const PROJECTS = [
     status: 'live',
     category: 'Pixel art website',
     summary:
-      'This site: one night in Yogyakarta, from sunset to sunrise. Every picture is drawn by code, pixel by pixel, and the city and the rice fields show live data from GitHub.',
+      'My portfolio as pixel art. Every picture is drawn by code, the sky follows Yogyakarta\'s real time, and the city and rice fields show live GitHub data.',
     tags: ['React 19', 'Vite', 'Canvas', 'CSS3'],
     links: { live: 'https://lufria.tech', code: 'https://github.com/Enricko/Profile' },
   },

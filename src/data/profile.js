@@ -1,9 +1,17 @@
 // Everything about Enricko that the page says, apart from the projects, the
-// hosted things and the tools, which have files of their own.
+// hosted things and the tools, which have files of their own. The CVs are made from
+// the same files: after a change here, run tools/cv.mjs.
+import MADE from './cv.json' with { type: 'json' };
 
 export const NAME = 'Enricko Putra Hartono';
 export const EMAIL = 'enricko.putra028@gmail.com';
-export const CV = '/cv/Enricko-Putra-Hartono-CV.pdf?rev=20261124-freelance-engagements';
+
+// The same facts twice, made by tools/cv.mjs. `rev` changes with every new version,
+// because browsers and Cloudflare keep a CV for a month.
+export const CVS = [
+  { id: 'professional', name: 'Professional', file: '/cv/Enricko-Putra-Hartono-CV.pdf', text: 'Two calm pages, made for printing and job applications.' },
+  { id: 'pixel', name: 'Pixel', file: '/cv/Enricko-Putra-Hartono-CV-Pixel.pdf', text: 'The same facts, drawn like this site.' },
+].map((cv) => ({ ...cv, url: `${cv.file}?rev=${MADE.rev}`, preview: `/cv/${cv.id}.webp?rev=${MADE.rev}` }));
 
 export const LINKS = {
   github: 'https://github.com/Enricko',
@@ -27,6 +35,10 @@ export const PLACES = [
   { id: 'contact', label: 'Contact', hour: 30, fixed: true },
   { id: 'end', label: 'End', hour: 31, fixed: true },
 ];
+
+// Who I am, in a few sentences: first the short version, then the long one.
+export const LEAD = 'I build fast systems for the web, the desktop and phones, and I run them on my own servers. AI coding tools are part of my day, and I review what they write.';
+export const WORK = 'My work runs from a web desktop that is a single Rust file, to remote desktop hosts with little delay, video pipelines on the graphics card, and live numbers from real operations. I care about the system underneath as much as the screen on top, and I like dense, calm interfaces that respect the time of the person using them.';
 
 // Only claims backed by this page: roles in JOBS, credentials in CERTIFICATES.
 export const NUMBERS = [

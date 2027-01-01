@@ -8,7 +8,7 @@
 - [Desktop Remote](https://github.com/Enricko/desktop-remote): Single-executable 100% Rust Windows Remote Desktop Host with DXGI/GDI browser streaming, PC audio, two-way voice/chat, 1-click RDP, and embedded Cloudflare Tunnel.
 - [Lufria Monitor](https://github.com/Enricko/lufria-monitor): Self-hosted Linux home-server monitoring dashboard with live WebSocket metrics, power cost in kWh/Rupiah, passkey sign-in, and browser terminal.
 - [Calculator Rebuild](https://github.com/Enricko/Calculator-Rebuild): Independent native macOS calculator in Swift and SwiftUI rebuilt from a static study of Apple Calculator 12.0.
-- [Lufria.tech Portfolio](https://github.com/Enricko/Profile): Personal portfolio as pixel art, one night in Yogyakarta from sunset to sunrise, built with React 19 and Vite at [lufria.tech](https://lufria.tech).
+- [Lufria.tech Portfolio](https://github.com/Enricko/Profile): Personal portfolio as pixel art, set in Yogyakarta at the real time there, built with React 19 and Vite at [lufria.tech](https://lufria.tech).
 
 ## Hosted
 
@@ -18,6 +18,7 @@
 ## Links
 
 - [Website](https://lufria.tech/)
-- [CV (PDF)](https://lufria.tech/cv/Enricko-Putra-Hartono-CV.pdf)
+- [CV, professional (PDF)](https://lufria.tech/cv/Enricko-Putra-Hartono-CV.pdf)
+- [CV, pixel art (PDF)](https://lufria.tech/cv/Enricko-Putra-Hartono-CV-Pixel.pdf)
 - [GitHub](https://github.com/Enricko)
 - [LinkedIn](https://www.linkedin.com/in/enricko-putra-hartono-744646233/)
