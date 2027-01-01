@@ -1,129 +1,26 @@
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 3rem;
-  align-items: start;
-}
-
-/* Info list -------------------------------------------------------------- */
-.contact-info { list-style: none; }
-.contact-row {
-  display: flex;
-  gap: 1rem;
-  padding: 1.4rem 0;
-  border-top: 1px solid var(--border);
-}
-.contact-row:last-child { border-bottom: 1px solid var(--border); }
-.contact-row .icon-box { color: var(--accent); }
-.contact-row-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.3rem;
-  min-width: 0;
-}
-.contact-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-.contact-value {
-  color: var(--text);
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-a.contact-value:hover { color: var(--accent); }
-.contact-link { display: inline-flex; align-items: center; gap: 0.3rem; }
-.contact-note { color: var(--text-muted); font-size: 0.9rem; }
-.contact-remote { margin-top: 0.4rem; font-size: 0.75rem; }
-
-.email-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-}
-.copy-btn {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text-dim);
-  cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-.copy-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
-.copy-btn .copied { color: var(--accent); }
-
-/* Form ------------------------------------------------------------------- */
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-  padding: 1.75rem;
-}
-.form-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-.form-group label {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  min-height: 46px;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.form-group textarea { resize: vertical; min-height: 140px; line-height: 1.55; }
-.form-group input::placeholder,
-.form-group textarea::placeholder { color: #6b6b74; }
-.form-group input:hover,
-.form-group textarea:hover { border-color: rgba(255, 255, 255, 0.22); }
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: var(--accent-border);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.14);
-}
-
-.submit-btn { width: 100%; margin-top: 0.25rem; min-height: 48px; }
-.form-hint {
-  margin-top: -0.35rem;
-  font-size: 0.78rem;
-  color: var(--text-dim);
-  text-align: center;
-}
-
-@media (max-width: 900px) {
-  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-}
-
-@media (max-width: 560px) {
-  .form-row { grid-template-columns: 1fr; }
-  .contact-form { padding: 1.25rem; }
+/* daylight: dark letters on sand */
+.contact { position: relative; padding-block: 88px 56px; color: #3a2130; background: #f6e3bd; --focus: #1a1233; }
+.contact ::selection { background: #3a2130; color: #fff; }
+.contact a { color: #8a2f3c; }
+.contact a:hover { color: #3a2130; }
+.contact .big { margin-top: 14px; }
+.postcard { display: grid; margin: 40px 3px 0; background: #fffaf0; box-shadow: 0 -3px #3a2130, 0 3px #3a2130, -3px 0 #3a2130, 3px 0 #3a2130, 0 12px rgb(122 82 56 / 0.35); }
+.postcard-picture { position: relative; min-height: 270px; margin: 12px; background: #8fc0cc; }
+.postcard-back { display: grid; gap: 20px; padding: 28px 24px 32px; align-content: start; }
+.field { display: grid; gap: 2px; }
+.field input, .field textarea { width: 100%; min-height: 48px; padding: 8px 4px; font: inherit; color: #1a1233; background: transparent; border: 0; border-bottom: 3px solid #b98a68; border-radius: 0; caret-color: #b83a46; color-scheme: light; }
+.field textarea { min-height: 148px; resize: vertical; background: repeating-linear-gradient(transparent 0 25px, #e0c8a8 25px 28px) local; background-position: 0 8px; }
+.field :is(input, textarea):hover { border-bottom-color: #7a5238; }
+.field :is(input, textarea):focus-visible { outline: 3px solid #1a1233; outline-offset: 3px; }
+.postcard .btn { justify-self: start; }
+.contact-says { min-height: 28px; margin-top: 24px; }
+.ways { display: grid; gap: 32px; margin-top: 24px; }
+.ways h3 { font-size: 20px; line-height: 28px; font-family: var(--text); color: #8a2f3c; }
+.ways li { display: grid; gap: 8px; align-content: start; justify-items: start; }
+.ways a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  .contact { padding-block: 112px 64px; }
+  .postcard { grid-template-columns: 1fr 1fr; }
+  .postcard-back { padding: 36px 40px 40px; margin-block: 12px; box-shadow: -3px 0 #e0c8a8; }
+  .ways { grid-template-columns: repeat(3, 1fr); gap: 48px; }
 }

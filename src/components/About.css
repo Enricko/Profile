@@ -1,92 +1,23 @@
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 4rem;
-  align-items: start;
+/* planks, the same as in the picture below them */
+.about { position: relative; background: #3a2130 repeating-linear-gradient(90deg, #2c1826 0 var(--px), #472a39 var(--px) calc(2 * var(--px)), transparent calc(2 * var(--px)) calc(24 * var(--px))); --focus: #fff; }
+.about-words { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 72px 32px; }
+.painting { position: relative; width: calc(104 * var(--px)); height: calc(104 * var(--px)); max-width: 100%; margin: 12px; box-shadow: 0 0 0 var(--px) #e0a33f, 0 0 0 calc(3 * var(--px)) #8f5640, 0 0 0 calc(4 * var(--px)) #b5754f, 0 calc(6 * var(--px)) 0 calc(3 * var(--px)) rgb(20 8 16 / 0.45); }
+.about-text { display: grid; gap: 20px; align-content: start; }
+.notes { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
+.notes div { display: flex; flex-direction: column-reverse; justify-content: flex-end; width: 148px; min-height: 118px; padding: 16px 14px 12px; color: #3a2130; background: #ffe08a; box-shadow: 0 6px rgb(20 8 16 / 0.45); position: relative; }
+.notes div:nth-child(2) { background: #ffb3c4; margin-top: 9px; }
+.notes div:nth-child(3) { background: #a9e0d0; }
+.notes div:nth-child(4) { background: #c9c4f4; margin-top: 9px; }
+.notes div::before { content: ''; position: absolute; top: -6px; left: 50%; width: 9px; height: 9px; margin-left: -5px; background: #d2434a; box-shadow: inset 3px 3px #ff8a7a; }
+.notes dd { font: 40px/44px var(--title); }
+.notes dt { line-height: 24px; }
+.pillars { display: grid; gap: 28px; }
+.pillars h3 { font-size: 20px; line-height: 28px; font-family: var(--text); color: var(--lamp); margin-bottom: 4px; }
+.about-room { position: relative; inset: auto; height: calc(124 * var(--px)); }
+@media (max-width: 379px) { .painting { --px: 2px; margin-inline: 8px; } }
+@media (min-width: 900px) {
+  .about-words { grid-template-columns: auto minmax(0, 1fr); column-gap: 72px; padding-block: 96px 40px; }
+  .pillars { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 16px; }
+  .about-room { height: calc(132 * var(--px)); }
 }
-
-.about-content p {
-  color: var(--text-muted);
-  font-size: 1.02rem;
-  line-height: 1.75;
-}
-.about-content p + p { margin-top: 1.1rem; }
-.about-content .about-lead {
-  color: var(--text);
-  font-size: 1.2rem;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
-}
-.highlight { color: var(--text); font-weight: 500; }
-.about-lead .highlight { color: var(--accent); }
-
-.about-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 2rem;
-}
-.about-badges .pill svg { color: var(--accent); }
-
-/* Pillars: one card, hairline-divided rows */
-.pillars { list-style: none; padding: 0.5rem 1.5rem; }
-.pillar {
-  display: flex;
-  gap: 1.1rem;
-  padding: 1.4rem 0;
-}
-.pillar + .pillar { border-top: 1px solid var(--border); }
-.pillar .icon-box { color: var(--accent); }
-.pillar h3 {
-  margin-bottom: 0.35rem;
-  font-size: 1.05rem;
-  letter-spacing: -0.015em;
-}
-.pillar p {
-  color: var(--text-muted);
-  font-size: 0.93rem;
-  line-height: 1.65;
-}
-
-/* Stats strip */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 4.5rem;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.75rem 1.5rem;
-}
-.stat-item:first-child { padding-left: 0; }
-.stat-item + .stat-item { border-left: 1px solid var(--border); }
-.stat-number {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.stat-suffix { color: var(--accent); }
-.stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-@media (max-width: 900px) {
-  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .stats { grid-template-columns: repeat(2, 1fr); margin-top: 3rem; }
-  .stat-item:nth-child(3) { border-left: none; padding-left: 0; }
-  .stat-item:nth-child(n + 3) { border-top: 1px solid var(--border); }
-}
-
-@media (max-width: 480px) {
-  .pillars { padding: 0.25rem 1.1rem; }
-  .stat-item { padding: 1.4rem 1rem; }
-}
+.plain .pillars h3 { font-size: 18px; }

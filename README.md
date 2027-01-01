@@ -1,16 +1,24 @@
-# Lufria — Enricko Putra Hartono
+# Lufria, Enricko Putra Hartono
 
 [Website: lufria.tech](https://lufria.tech)
 
-Enricko Putra Hartono's software engineering portfolio, built with React 19 and Vite 8. It includes selected projects, work experience, a downloadable CV, and GitHub activity.
+Enricko Putra Hartono's portfolio, as pixel art. The page is one night in Yogyakarta: it starts on a roof at sunset, with Mount Merapi and Tugu Jogja behind the city, and ends on the beach at sunrise. Built with React 19 and Vite 8, without any other runtime package.
 
-## Features
+## What is where
 
-- GitHub contribution skyline and heatmap, starting with a genuine bundled calendar while current data loads; usable saved data remains available when requests fail.
-- Randomized falling backgrounds, including twelve chibi mascot poses.
-- A Hosted section for things anyone can open and use, separate from the projects list.
-- Responsive layouts and reduced-motion support.
-- A public profile visit total beside the hero social links.
+| Time | Place | Content |
+| --- | --- | --- |
+| 17:45 | A roof over the city | Introduction. The city is real data: one building a week, one window a day of the last year on GitHub |
+| 19:00 | The attic | About |
+| 21:00 | A sea chart | Experience. Every job is an island, and a ship sails from one to the next with the page |
+| 22:30 | A shelf of games | Projects |
+| 23:30 | An angkringan | Hosted: things anyone can open and use |
+| 01:30 | The server racks | Stack |
+| 04:00 | Prambanan | Education and certificates |
+| 05:15 | Rice fields | Open source. Every plot is one day on GitHub |
+| 06:00 | The south coast | Contact |
+
+Visitors can change the weather, stop the pictures, and switch to plain letters. Everything works with a keyboard, without moving pictures (`prefers-reduced-motion`), and the words are in the page before any script runs.
 
 ## Run locally
 
@@ -19,28 +27,40 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5180
 ```
 
-Run the project checks or create the production build with:
-
 ```sh
 npm test
 npm run lint
 npm run build
 ```
 
-The static production files are written to `dist/`.
+`npm run build` writes the static files to `dist/`, with the words already in `index.html` (`tools/prerender.mjs`).
 
-## Add something to the Hosted section
+## Change the words
 
-Add one entry to `src/data/hosted.js` and put its picture in `public/previews/`. The comment at the top of that file says what each field is for.
+Everything the page says about jobs, schools, certificates and links is in `src/data/profile.js`. The others have files of their own:
 
-An entry's `url` is the only place its address is written. While it is `null` the card says "Opening soon" and links nowhere, so an entry can be merged before the thing itself is online. Set `url` once it opens.
+- **A project:** `src/data/projects.js`, and a 72 x 48 picture for it in `src/art/covers.js` under the same id.
+- **A hosted thing:** `src/data/hosted.js`, with its picture in `public/previews/`. While `url` is `null` the page says "Opening soon" and links nowhere.
+- **A language or tool:** `src/data/tools.js`, with its official logo in `tools/logos`, then run `tools/logos.mjs`.
+
+## How the pictures are drawn
+
+All pictures are code: functions in `src/art` that paint a small canvas, which the page shows three times as big. `src/components/Scene.jsx` puts one in the page, and `src/lib/ticker.js` moves the ones on screen at twelve frames a second. The drawing tools, the letters and the cat-fox come from [Pixel Year](https://github.com/Enricko/git-wrapper-pixel).
+
+| Tool | Makes |
+| --- | --- |
+| `node tools/snapshot.mjs` | The saved GitHub calendar, shown until the live one arrives |
+| `node tools/social.mjs` | The picture for shared links, and the tab icon |
+| `node tools/logos.mjs` | `public/logos.png` from the official logos (needs Chrome) |
+| `python3 tools/mascots.py` | `public/mascots.png` from the mascot pictures (needs Pillow) |
+| `python3 tools/fonts.py` | The two pixel fonts (needs fonttools and brotli) |
 
 ## Profile visit count
 
-On `lufria.tech` and `www.lufria.tech`, the shared total normally increments once per browser-tab session. Local and preview hosts only read the total. The counter starts at zero until a production visit is recorded; it has no imported historical data and does not measure unique people. It is a best-effort public count, so a blocked request, network failure, or service limit may miss a visit.
+On `lufria.tech` and `www.lufria.tech`, the shared total normally increments once per browser-tab session. Local and preview hosts only read the total. It does not measure unique people, and a blocked request, network failure, or service limit may miss a visit.
 
-To check the total directly, open the [read-only counter response](https://countapi.mileshilliard.com/api/v1/get/lufria-tech-profile-visits) and read its `value`. “Key not found” means no production visit has been recorded yet; the site displays `0`. No account or API key is needed.
+To check the total directly, open the [read-only counter response](https://countapi.mileshilliard.com/api/v1/get/lufria-tech-profile-visits) and read its `value`. No account or API key is needed.
 
 ## Deploy
 
-Build with `npm run build` and publish the contents of `dist/` with a static host. The current root `vercel.json` redirects every path to `https://lufria.tech`. If deploying this site on Vercel at `lufria.tech`, adjust that redirect first to avoid a redirect loop.
+Publish the contents of `dist/` with a static host. The current root `vercel.json` redirects every path to `https://lufria.tech`. If deploying this site on Vercel at `lufria.tech`, adjust that redirect first to avoid a redirect loop.

@@ -1,124 +1,59 @@
-import React from 'react';
-import { MapPin } from 'lucide-react';
-import SectionHead from './SectionHead';
+import { useEffect, useRef, useState } from 'react';
+import { JOBS } from '../data/profile.js';
+import { sea } from '../art/scenes/sea.js';
+import { pixel } from '../lib/pixel.js';
+import Scene from './Scene.jsx';
 import './Experience.css';
 
-// summary:    one plain sentence on what the work is.
-// highlights: what was built or achieved. Only facts from the CV, the old
-//             copy and public repos (binav_avts); no invented metrics.
-// engagement: 'freelance' marks a remote freelance collaboration, not staff
-//             employment; shown as a pill next to the period.
-const EXPERIENCES = [
-  {
-    title: 'Software Developer',
-    company: 'PT. Binav Maju Sejahtera',
-    location: 'Indonesia / Remote',
-    period: 'Aug 2022 — Present',
-    current: true,
-    summary:
-      "AVTS is Binav's vessel tracking system: it shows ships' live positions on a map. I build it, plus the AI tools and servers behind the company's internal systems.",
-    highlights: [
-      'Built the AVTS app, streaming live vessel positions over WebSocket onto an interactive map with KML overlays',
-      'Build AI systems that automate internal operational workflows',
-      'Maintain the servers that keep these internal systems running',
-    ],
-    tags: ['Vessel Tracking', 'WebSocket', 'AI Systems', 'Server Maintenance'],
-  },
-  {
-    title: 'Mobile Application Developer',
-    company: 'Cetaphil',
-    location: 'Jakarta / Remote',
-    period: 'Dec 2024 — Jan 2026',
-    current: false,
-    engagement: 'freelance',
-    summary: "Field app for Cetaphil's merchandising team, covering outlet visits, location checks and photo reports.",
-    highlights: [
-      'Geofenced GPS tracking that confirms staff are at the outlet they report from',
-      'Offline photo capture: high-resolution photos sync to the Laravel backend once the device is back online',
-      'In-app dashboards and GPS maps of outlet coverage',
-    ],
-    tags: ['Flutter', 'Laravel', 'GPS Geofencing', 'Offline Sync', 'Mobile Architecture'],
-  },
-  {
-    title: 'Mobile Application Developer',
-    company: 'IGNICE',
-    location: 'Yogyakarta / Hybrid',
-    period: 'Oct 2024 — Dec 2024',
-    current: false,
-    engagement: 'freelance',
-    summary: 'Sales coverage reporting: which outlets are covered, and how each region is doing against its targets.',
-    highlights: [
-      'Outlet coverage tracking modules for the mobile app',
-      'Target-achievement dashboards for outlet and regional KPIs',
-      'Automated, database-driven reports on regional distribution',
-    ],
-    tags: ['Mobile Development', 'Web Dashboards', 'KPI Reporting', 'MySQL'],
-  },
-  {
-    title: 'Full-Stack Developer (Apprentice)',
-    company: 'PT LAUWBA TECHNO INDONESIA',
-    location: 'Yogyakarta',
-    period: 'Jun 2022 — Sep 2022',
-    current: false,
-    summary: 'Full-stack web apprenticeship, building web applications end to end, from the database to the interface.',
-    highlights: [
-      'Built full-stack web application features in PHP and Laravel',
-      'Designed database schemas and integrated REST APIs',
-    ],
-    tags: ['Web Applications', 'PHP / Laravel', 'REST APIs', 'Database Design'],
-  },
-];
+/** Where the islands go: beside each job on a wide screen, above it on a narrow one. */
+function chart(section) {
+  const S = pixel(), box = section.getBoundingClientRect(), w = box.width / S, wide = matchMedia('(min-width: 900px)').matches;
+  const wrap = section.querySelector('.wrap').getBoundingClientRect();
+  return {
+    lane: Math.round(w / 2),
+    from: wide ? -30 : Math.round((section.querySelector('.job').getBoundingClientRect().top - box.top) / S),
+    stops: [...section.querySelectorAll('.job')].map((el, i) => {
+      const r = el.getBoundingClientRect(), side = i % 2 ? -1 : 1, top = (r.top - box.top) / S;
+      return wide
+        ? { kind: JOBS[i].island, side, wide, r: 50, y: Math.round(top + r.height / S / 2), x: Math.round(w / 2 + side * (wrap.width / S) * 0.27) }
+        : { kind: JOBS[i].island, side, wide, r: 33, y: Math.round(top + 42), x: Math.round(w / 2 + side * w * 0.17) };
+    }),
+  };
+}
 
 export default function Experience() {
+  const section = useRef(null), input = useRef({ to: 0 });
+  const [options, setOptions] = useState(null);
+
+  useEffect(() => {
+    const el = section.current, key = (o) => JSON.stringify(o);
+    const lay = () => { const next = chart(el); setOptions((was) => (key(was) === key(next) ? was : next)); };
+    const sail = () => { input.current.to = (innerHeight * 0.5 - el.getBoundingClientRect().top) / pixel(); el.querySelector('.scene')?.poke?.(); };
+    const sized = new ResizeObserver(() => { lay(); sail(); });
+    sized.observe(el);
+    addEventListener('scroll', sail, { passive: true });
+    return () => { sized.disconnect(); removeEventListener('scroll', sail); };
+  }, []);
+
   return (
-    <section id="experience" className="experience">
-      <div className="container">
-        <SectionHead
-          index="02"
-          label="Experience"
-          title={<>Where I've been <em>shipping</em></>}
-        >
-          Production work across vessel tracking, mobile field apps and sales analytics, most recent first.
-        </SectionHead>
-
-        <ol className="exp-list">
-          {EXPERIENCES.map((exp) => (
-            <li
-              key={`${exp.company}-${exp.period}`}
-              className={`exp-item reveal-on-scroll ${exp.current ? 'is-current' : ''}`}
-            >
-              <div className="exp-aside">
-                <span className="exp-period">{exp.period}</span>
-                {exp.engagement === 'freelance' && (
-                  <span className="pill exp-engagement">Freelance</span>
-                )}
-                {exp.current && (
-                  <span className="pill pill-accent exp-current">
-                    <span className="live-dot" aria-hidden="true" /> Current role
-                  </span>
-                )}
-              </div>
-
-              <div className="exp-main">
-                <h3 className="exp-role">{exp.title}</h3>
-                <p className="exp-company">
-                  <span className="exp-company-name">{exp.company}</span>
-                  <span className="exp-location">
-                    <MapPin size={13} aria-hidden="true" /> {exp.location}
-                  </span>
-                </p>
-                <p className="exp-summary">{exp.summary}</p>
-                <ul className="exp-highlights">
-                  {exp.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-                <div className="tag-list">
-                  {exp.tags.map((tag) => (
-                    <span key={tag} className="tag">{tag}</span>
-                  ))}
-                </div>
-              </div>
+    <section id="experience" className="experience" ref={section}>
+      {options && <Scene make={sea} options={options} input={input} />}
+      <div className="wrap">
+        <div className="experience-head on-scene">
+          <h2>Where I've been shipping</h2>
+          <p className="big">Vessel tracking, field apps and sales reports. The latest port comes first.</p>
+        </div>
+        <ol className="jobs">
+          {JOBS.map((job) => (
+            <li key={`${job.company}${job.from}`} className="job">
+              <article className="panel">
+                <h3>{job.title}</h3>
+                <p className="job-at"><strong>{job.company}</strong>, {job.location}</p>
+                <p className="job-when">{job.from} to {job.to}{job.freelance && ', freelance'}</p>
+                <p>{job.summary}</p>
+                <ul className="ticks">{job.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+                <ul className="tags" aria-label="Used here">{job.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+              </article>
             </li>
           ))}
         </ol>

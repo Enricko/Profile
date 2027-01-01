@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import bundledSnapshot from '../data/contributions-snapshot.json' with { type: 'json' };
 
 const SNAPSHOT_FETCHED_AT = bundledSnapshot.fetchedAt;
+// A day inside the current year, whenever the snapshot was taken.
+const RECENT_DAY = new Date(SNAPSHOT_FETCHED_AT - 30 * 86_400_000).toISOString().slice(0, 10);
 
 let caseNumber = 0;
 const loadFresh = async () => import(`./contributions.js?case=${caseNumber += 1}`);
@@ -147,7 +149,7 @@ test('a fresh saved cache is returned immediately and is marked fresh without ne
 
 test('stale saved data is served immediately while concurrent callers share one revalidation', async () => {
   const now = SNAPSHOT_FETCHED_AT + 86_400_000 + 21_600_000 + 1;
-  const oldDays = [{ date: '2026-01-01', count: 1, level: 1 }];
+  const oldDays = [{ date: RECENT_DAY, count: 1, level: 1 }];
   const freshDays = [{ date: '2026-01-02', count: 5, level: 3 }];
   const gate = deferred();
   let fetchCount = 0;
@@ -183,7 +185,7 @@ test('stale saved data is served immediately while concurrent callers share one 
 
 test('a failed stale revalidation preserves fallback data and can be retried', async () => {
   const now = SNAPSHOT_FETCHED_AT + 86_400_000 + 21_600_000 + 1;
-  const cachedDays = [{ date: '2026-01-01', count: 2, level: 1 }];
+  const cachedDays = [{ date: RECENT_DAY, count: 2, level: 1 }];
   const liveDays = [{ date: '2026-01-02', count: 4, level: 2 }];
   let fetchCount = 0;
   await withGlobals({

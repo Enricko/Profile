@@ -1,109 +1,41 @@
-import React from 'react';
-import { Code2, Smartphone, Terminal, Cpu, Bot, Zap } from 'lucide-react';
-import { useCountUp, useInView } from '../lib/useInteractions';
-import SectionHead from './SectionHead';
+import { NUMBERS, PILLARS } from '../data/profile.js';
+import { portrait } from '../art/cat.js';
+import { room } from '../art/scenes/room.js';
+import { SKIES, sky, starfield, twinkle } from '../art/scenery.js';
+import Scene from './Scene.jsx';
 import './About.css';
 
-const PILLARS = [
-  {
-    icon: <Code2 size={19} />,
-    title: 'Web & API Architecture',
-    description: 'Engineering responsive, resilient web apps and server backends using Rust (Axum), React, TypeScript, FastAPI, and Laravel.',
-  },
-  {
-    icon: <Smartphone size={19} />,
-    title: 'Native & Cross-Platform Apps',
-    description: 'Crafting single-binary Rust Windows hosts, native SwiftUI macOS apps, and cross-platform Flutter mobile software.',
-  },
-  {
-    icon: <Terminal size={19} />,
-    title: 'Self-Hosted Systems & Real-Time',
-    description: 'Building lightweight self-hosted Linux tooling, adaptive remote-desktop streams, GPU NVENC pipelines, and live WebSocket telemetry.',
-  },
-];
-
-// Only claims backed by this page: roles in Experience, credentials in Education.
-const STATS = [
-  { value: 4,  suffix: '+', label: 'Years Experience' },
-  { value: 20, suffix: '+', label: 'Projects Delivered' },
-  { value: 4,  suffix: '',  label: 'Companies' },
-  { value: 5,  suffix: '',  label: 'Certifications & Awards' },
-];
-
-const QUICK_BADGES = [
-  { icon: <Cpu size={13} />, text: 'Full-Stack & Systems' },
-  { icon: <Zap size={13} />, text: 'Real-Time & Low-Latency' },
-  { icon: <Bot size={13} />, text: 'AI-Assisted, Human-Reviewed' },
-];
-
-function StatItem({ value, suffix, label, active }) {
-  const n = useCountUp(value, active);
-  return (
-    <div className="stat-item">
-      <span className="stat-number">{n}<span className="stat-suffix">{suffix}</span></span>
-      <span className="stat-label">{label}</span>
-    </div>
-  );
+function painting(w, h) {
+  const stars = starfield(w, h * 0.7, 6, 70);
+  return { paint(c, t) { sky(c, SKIES.dusk, h); twinkle(c, stars, t, '#ffe9d6', '#a07fc0'); portrait(c, Math.round((w - 96) / 2), h - 96, t); } };
 }
 
 export default function About() {
-  const [statsRef, inView] = useInView({ threshold: 0.3 });
-
   return (
     <section id="about" className="about">
-      <div className="container">
-        <SectionHead
-          index="01"
-          label="About"
-          title={<>Engineering robust software with <em>precision</em> and craft</>}
-        />
-
-        <div className="about-grid">
-          <div className="about-content reveal-on-scroll delay-100">
-            <p className="about-lead">
-              I'm Enricko Putra Hartono — often going by <span className="highlight">Lufria</span> —
-              a Software Engineer and Computer Science student at{' '}
-              <span className="highlight">Universitas AMIKOM Yogyakarta</span> (IT Professional Track).
-            </p>
-            <p>
-              My work centers on building reliable, aesthetic, and production-ready applications across web,
-              mobile, and desktop environments.
-            </p>
-            <p>
-              From single-binary Rust web desktops and low-latency remote desktop hosts, to GPU-accelerated
-              media pipelines and real-time operational telemetry, I bridge system-level rigor with
-              polished interfaces. I prefer intentional, high-density interfaces that respect the
-              user's attention over generic clutter.
-            </p>
-
-            <div className="about-badges">
-              {QUICK_BADGES.map((b) => (
-                <span key={b.text} className="pill">
-                  {b.icon} {b.text}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <ul className="pillars card reveal-on-scroll delay-200">
-            {PILLARS.map((pillar) => (
-              <li key={pillar.title} className="pillar">
-                <span className="icon-box">{pillar.icon}</span>
-                <div>
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.description}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+      <div className="wrap about-words">
+        <figure className="painting"><Scene make={painting} /><figcaption className="sr-only">A pixel portrait of Lufria, a white cat-fox with a red scarf, one amber eye and one blue.</figcaption></figure>
+        <div className="about-text">
+          <h2>About</h2>
+          <p className="big">
+            I'm Enricko Putra Hartono, and I often go by Lufria. I'm a software engineer, and I study
+            computer science at Universitas AMIKOM Yogyakarta, on its IT professional track.
+          </p>
+          <p>
+            My work runs from a web desktop that is a single Rust file, to remote desktop hosts with
+            little delay, video pipelines on the graphics card, and live numbers from real operations.
+            I care about the system underneath as much as the screen on top, and I like dense, calm
+            interfaces that respect the time of the person using them.
+          </p>
+          <dl className="notes">
+            {NUMBERS.map(({ value, label }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
         </div>
-
-        <div className="stats reveal-on-scroll delay-200" ref={statsRef}>
-          {STATS.map((s) => (
-            <StatItem key={s.label} {...s} active={inView} />
-          ))}
-        </div>
+        <ul className="pillars">
+          {PILLARS.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
+        </ul>
       </div>
+      <Scene make={room} className="about-room" />
     </section>
   );
 }

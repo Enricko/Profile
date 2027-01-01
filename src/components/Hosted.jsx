@@ -1,81 +1,36 @@
-import React from 'react';
-import { ArrowUpRight, Check, Clock } from 'lucide-react';
-import { HOSTED } from '../data/hosted';
-import { hostedAddress } from '../lib/hosted';
-import SectionHead from './SectionHead';
+import { HOSTED } from '../data/hosted.js';
+import { hostedAddress } from '../lib/hosted.js';
+import { market } from '../art/scenes/market.js';
+import Icon from './Icon.jsx';
+import Scene from './Scene.jsx';
 import './Hosted.css';
 
-function HostedCard({ entry }) {
-  const address = hostedAddress(entry.url);
-  return (
-    <article className="card hosted-card reveal-on-scroll delay-100">
-      <img
-        className="hosted-shot"
-        src={entry.image.src}
-        alt={entry.image.alt}
-        width={entry.image.width}
-        height={entry.image.height}
-        loading="lazy"
-      />
-
-      <div className="hosted-body">
-        {address ? (
-          <span className="pill pill-accent hosted-status">
-            <span className="live-dot" aria-hidden="true" /> Open to everyone
-          </span>
-        ) : (
-          <span className="pill hosted-status">
-            <Clock size={12} aria-hidden="true" /> Opening soon
-          </span>
-        )}
-
-        <span className="hosted-category">{entry.category}</span>
-        <h3 className="hosted-name">{entry.name}</h3>
-        <p className="hosted-summary">{entry.summary}</p>
-
-        {entry.highlights && (
-          <ul className="hosted-highlights">
-            {entry.highlights.map((h) => (
-              <li key={h}><Check size={15} aria-hidden="true" /> {h}</li>
-            ))}
-          </ul>
-        )}
-
-        {address ? (
-          <div className="hosted-action">
-            <a href={address.href} target="_blank" rel="noreferrer" className="btn btn-primary">
-              Open {entry.name} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <span className="hosted-address">{address.label}</span>
-          </div>
-        ) : (
-          <p className="hosted-action hosted-soon">The link will be here once it opens.</p>
-        )}
-      </div>
-    </article>
-  );
-}
-
-/**
- * Things a visitor can open and use, as opposed to Projects, which explains
- * the work and links to its code. Entries live in src/data/hosted.js.
- */
+/** Things a visitor can open and use. Entries live in src/data/hosted.js. */
 export default function Hosted() {
   return (
     <section id="hosted" className="hosted">
-      <div className="container">
-        <SectionHead
-          index="04"
-          label="Hosted"
-          title={<>Made to be <em>used</em></>}
-        >
-          Things I host for anyone to open and use, right in the browser. Projects is about
-          the work and its code; this is the part you can try.
-        </SectionHead>
-
-        <div className="hosted-grid">
-          {HOSTED.map((entry) => <HostedCard key={entry.id} entry={entry} />)}
+      <Scene make={market} open />
+      <div className="wrap">
+        <div className="hosted-words on-scene" data-words>
+          <h2>Open to everyone</h2>
+          <p className="big">Things I host for anyone to use, right in the browser. Projects is about the work, this is the part you can try.</p>
         </div>
+        {HOSTED.map((entry) => {
+          const address = hostedAddress(entry.url);
+          return (
+            <article key={entry.id} className="panel offer">
+              <img src={entry.image.src} alt={entry.image.alt} width={entry.image.width} height={entry.image.height} loading="lazy" />
+              <div className="offer-words">
+                <h3>{entry.name}</h3>
+                <p className="big">{entry.summary}</p>
+                {entry.highlights && <ul className="ticks">{entry.highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
+                {address
+                  ? <p className="offer-open"><a className="btn" href={address.href} target="_blank" rel="noreferrer">Open {entry.name} <Icon name="out" /></a><span>{address.label}</span></p>
+                  : <p className="offer-open">Opening soon. The link will be here once it opens.</p>}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

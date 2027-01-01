@@ -126,6 +126,9 @@ export function getContributionsSnapshot(now = Date.now()) {
   return SNAPSHOT;
 }
 
+/** The calendar that came with this build: the same on the server and in every browser. */
+export const bundledContributions = () => SNAPSHOT;
+
 /** True when `snapshot` is recent enough that there's no need to ask the network again. */
 export function isContributionsFresh(snapshot = getContributionsSnapshot(), now = Date.now()) {
   if (snapshot.source === 'live') return true;
@@ -154,7 +157,7 @@ function load() {
 
 /**
  * The last year of contribution days from the network, oldest first:
- * [{ date, count, level }]. The hero skyline and the Open Source section share
+ * [{ date, count, level }]. The city and the rice fields share
  * one request per visit; a success is saved for later visits, and a failed or
  * timed-out request is forgotten so a later call can retry.
  */
