@@ -19,7 +19,7 @@ function fetchMascots() {
     g.drawImage(im, 0, 0);
     mascots = Array.from({ length: POSES }, (_, i) => { const c = new Canvas(CELL, im.height); c.px.set(new Uint32Array(g.getImageData(i * CELL, 0, CELL, im.height).data.buffer)); return c; });
   };
-  im.src = `${import.meta.env?.BASE_URL ?? '/'}mascots.png`;
+  im.src = `${import.meta.env?.BASE_URL ?? '/'}mascots.png?v=2`;
 }
 
 const EDGE = 9;

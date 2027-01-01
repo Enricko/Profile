@@ -25,9 +25,12 @@
 .cat { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bubble { position: absolute; bottom: calc(100% + 18px); left: -12px; width: max-content; max-width: min(320px, 72vw); padding: 10px 16px 12px; color: var(--ink); background: var(--cream); box-shadow: 0 -3px var(--ink), 0 3px var(--ink), -3px 0 var(--ink), 3px 0 var(--ink); }
 .bubble::after { content: ''; position: absolute; left: 36px; top: 100%; width: 12px; height: 12px; background: linear-gradient(var(--cream) 6px, transparent 6px), linear-gradient(90deg, var(--cream) 6px, transparent 6px); box-shadow: -3px 0 var(--ink); }
-.is-right .bubble { left: auto; right: -12px; }
-.is-right .bubble::after { left: auto; right: 36px; }
+[data-bubble='right'] .bubble { left: auto; right: -12px; }
+[data-bubble='right'] .bubble::after { left: auto; right: 36px; }
+[data-bubble='middle'] .bubble { left: 50%; transform: translateX(-50%); }
+[data-bubble='middle'] .bubble::after { left: calc(50% - 6px); }
 
+.cat-spot:has(.bubble:not([hidden])) { z-index: 3; }
 @media (min-width: 900px) {
   .home-words { padding-top: calc(var(--bar) + 36px); padding-bottom: 260px; }
   .home h1 { font-size: 80px; line-height: 88px; text-shadow: 0 4px var(--ink), 0 8px var(--ink), 4px 0 var(--ink), -4px 0 var(--ink), 0 -4px var(--ink), 4px 8px var(--ink), -4px 8px var(--ink); }

@@ -59,11 +59,12 @@ CHROME=/usr/bin/google-chrome node tools/cv.mjs
 
 All pictures are code: functions in `src/art` that paint a small canvas, which the page shows three times as big. `src/components/Scene.jsx` puts one in the page, and `src/lib/ticker.js` moves the ones on screen at twelve frames a second. The weather is one layer over the whole page (`src/components/Weather.jsx`), above the pictures and below the words; a section marked `data-place="indoors"` only gets drips when it rains. The drawing tools and the letters come from [Pixel Year](https://github.com/Enricko/git-wrapper-pixel).
 
-Lufria, the character on the page, is a puppet in `src/art/lufria.js`: a head drawn letter by letter, and limbs that bend into any pose. `src/art/cat.js` says who does what in which scene. The small ones that fall are `public/mascots.png`, made from the drawings in `tools/mascots`.
+Lufria, the character on the page, comes from the drawings in `tools/mascots`. `tools/lufria.py` cuts them into head, arms, legs and tail where a pose needs it (walking, sitting with the back to you), puts the parts together again, shuts the mouth and makes them small: `src/art/lufria.json`. The mouth opens only when Lufria answers a click. `src/art/cat.js` says what Lufria does in which scene. The small ones that fall are the drawings themselves, `public/mascots.png`.
 
 | Tool | Makes |
 | --- | --- |
 | `node tools/snapshot.mjs` | The saved GitHub calendar, shown until the live one arrives |
+| `python3 tools/lufria.py`, `python3 tools/mascots.py` | Lufria in every pose, and the small ones that fall, from `tools/mascots` (need Pillow). With the path of a file, the first one also writes the poses for the room on my GitHub profile |
 | `node tools/social.mjs` | The logo (`public/logo.svg`, `public/logo.png`), the tab icon, and the picture for shared links |
 | `node tools/cv.mjs` | Both CVs and their previews (needs Chrome) |
 | `node tools/logos.mjs` | `public/logos.png` from the official logos (needs Chrome) |

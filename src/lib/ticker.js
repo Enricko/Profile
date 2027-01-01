@@ -14,7 +14,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (now - last < FRAME - 2) return;
   last = now;
-  time += Math.min(0.25, (now - before) / 1000);
+  time += Math.max(0, Math.min(0.25, (now - before) / 1000)); // the first frame can be dated before the start
   before = now;
   for (const paint of painters) paint(time, false);
 }

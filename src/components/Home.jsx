@@ -11,12 +11,12 @@ import Scene from './Scene.jsx';
 import Visits from './Visits.jsx';
 import './Home.css';
 
-const LINES = [
-  "Hi, I'm Lufria.",
-  'The smoke up there is Merapi. It does that.',
-  'The white tower is Tugu Jogja, right in the middle of town.',
-  'Every building is one week on GitHub. The tall ones were busy weeks.',
-  'Scroll down and the hours go by.',
+const LINES = [ // what Lufria says, and how
+  ["Hi, I'm Lufria.", 'hi'],
+  ['The smoke up there is Merapi. It does that.', 'gasp'],
+  ['The white tower is Tugu Jogja, right in the middle of town.', 'proud'],
+  ['Every building is one week on GitHub. The tall ones were busy weeks.', 'laugh'],
+  ['Scroll down and the hours go by.', 'heart'],
 ];
 
 export default function Home() {
@@ -35,8 +35,9 @@ export default function Home() {
     idle.current = setTimeout(() => { input.current.x = null; }, 5000);
   };
   const speak = () => {
-    scene.current?.cat.hop(now.current);
-    setLine((n) => (n + 1) % LINES.length);
+    const next = (line + 1) % LINES.length;
+    scene.current?.cat.hop(now.current, LINES[next][1]);
+    setLine(next);
   };
   const follow = (made, t) => {
     const el = cat.current, S = pixel();
@@ -46,7 +47,9 @@ export default function Home() {
     const [x, y, w, h] = made.cat.box, left = Math.round(x * S);
     el.style.transform = `translate(${left}px, ${Math.round(y * S)}px)`;
     el.style.width = `${w * S}px`; el.style.height = `${h * S}px`;
-    el.classList.toggle('is-right', left > innerWidth / 2);
+    // the bubble opens to the side with more room, or in the middle when it fits on neither
+    const right = left > innerWidth / 2, wide = Math.min(320, innerWidth * 0.72);
+    el.dataset.bubble = (right ? left + w * S : innerWidth - left) < wide ? 'middle' : right ? 'right' : 'left';
   };
 
   return (
@@ -55,7 +58,7 @@ export default function Home() {
         <Scene make={home} options={options} input={input} after={follow} />
         <div ref={cat} className="cat-spot">
           <button type="button" className="cat" onClick={speak} aria-label="Talk to Lufria" />
-          <p className="bubble" role="status" hidden={line < 0}>{LINES[line]}</p>
+          <p className="bubble" role="status" hidden={line < 0}>{LINES[line]?.[0]}</p>
         </div>
       </div>
 

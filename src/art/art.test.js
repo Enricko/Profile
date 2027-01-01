@@ -7,7 +7,7 @@ import { HOSTED } from '../data/hosted.js';
 import * as PROFILE from '../data/profile.js';
 import { PROJECTS, PROJECT_FILTERS } from '../data/projects.js';
 import { LANGUAGES, LANGUAGE_FILTERS, TOOLS, TOOL_GROUPS, belongs } from '../data/tools.js';
-import { BIG, BODY, Canvas } from './canvas.js';
+import { BIG, BODY, Canvas, hex } from './canvas.js';
 import { COVER, COVERS, cover } from './covers.js';
 import { daylight, skyName } from './daylight.js';
 import { beach } from './scenes/beach.js';
@@ -19,8 +19,9 @@ import { morning } from './scenes/morning.js';
 import { room } from './scenes/room.js';
 import { course, sea } from './scenes/sea.js';
 import { temple } from './scenes/temple.js';
-import * as lufria from './lufria.js';
-import { walker } from './cat.js';
+import LUFRIA from './lufria.json' with { type: 'json' };
+import { POSES, pose } from './lufria.js';
+import { MOODS, walker } from './cat.js';
 import { weather } from './weather.js';
 import { weeksOf } from './weeks.js';
 
@@ -48,17 +49,32 @@ test('the light changes gently around the clock', () => {
   assert.ok(bright(daylight(12).sky[0]) > bright(daylight(0).sky[0]) + 200);
 });
 
-test('no pose of Lufria is cut off, and each looks its own', () => {
-  const { standing, striding, leaping, seated, away, lying } = lufria, all = [leaping(), leaping({ flip: true }), away({ busy: 1 }), lying({ breath: 1, sway: 1 })];
-  for (const sway of [-2, 2]) for (const flip of [false, true]) all.push(standing({ sway, flip }), standing({ sway, flip, left: 'up', right: 'up', wave: 2, eyes: 'wide', mouth: 'oh' }), seated({ sway, flip }), away({ sway, flip }));
-  for (let i = 0; i < 10; i++) all.push(striding(i / 10), striding(i / 10, { flip: true }));
-  for (const c of all) for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) if (!x || !y || x === c.w - 1 || y === c.h - 1) assert.equal(c.get(x, y), 0, `at ${x}, ${y}`);
-  assert.equal(new Set(all.map((c) => c.px.join())).size, all.length);
+test('every pose of Lufria is whole, stands on the ground, and has one amber eye on the left', () => {
+  const amber = hex('#ffb52e'), blue = hex('#4aa8f0'), middle = (c, ink) => { const at = [...c.px.keys()].filter((i) => c.px[i] === ink).map((i) => i % c.w); return at.reduce((n, x) => n + x, 0) / at.length; };
+  for (const name of POSES) {
+    const { art, x, y } = pose(name), turned = pose(name, { flip: true }), low = y + art.h;
+    assert.ok(low >= 0 && low <= 3, `${name} ends at ${low}`);
+    assert.ok(x < -12 && x + art.w > 9 && art.w < 50 && art.h > 42 && art.h < 52, `${name}: ${art.w} x ${art.h}`);
+    assert.equal(turned.x + turned.art.w, 1 - x, name);
+    assert.equal(pose(name, { sink: -22 }).art.h, art.h);
+    if (!/shut|back|type|doze|laugh|heart|leap/.test(name)) for (const c of [art, turned.art]) assert.ok(middle(c, amber) < middle(c, blue), name);
+  }
+});
+
+test('the mouth of Lufria is shut, unless it answers', () => {
+  const red = (row) => row.replace(/[^TDRr]/g, '').length;
+  for (const [name, { rows }] of Object.entries(LUFRIA.poses)) {
+    if (!/^(stand|shut|walk|wave|hi|doze)/.test(name)) continue;
+    const scarf = rows.findIndex((row) => red(row) > 5); // the mouth is in the rows above it
+    assert.equal(rows.slice(scarf - 5, scarf - 2).some(red), name.startsWith('hi'), name);
+  }
+  assert.deepEqual(MOODS.filter((mood) => /hi|laugh|gasp|leap/.test(mood)), []);
 });
 
 test('Lufria walks to where you point, jumps when asked, and stays on the roof', () => {
   const c = new Canvas(200, 90), me = walker(150, { min: 24, max: 176 });
-  let t = 0; const go = (seconds, to) => { for (const end = t + seconds; t < end; t += 1 / 12) { me.step(c, t, 88, to); assert.ok(me.box[0] >= 9 && me.box[0] <= 163); } };
+  for (const early of [-0.01, 0, 1e6]) me.step(c, early, 88, null);
+  let t = 1e6; const go = (seconds, to) => { for (const end = t + seconds; t < end; t += 1 / 12) { me.step(c, t, 88, to); assert.ok(me.box[0] >= 9 && me.box[0] <= 163); } };
   go(1, 60); assert.ok(me.moving); go(4, 60); assert.ok(!me.moving && Math.abs(me.box[0] + 14 - 60) < 15);
   const floor = me.box[1]; me.hop(t); go(0.3, null); assert.ok(me.box[1] < floor - 8); go(1, 170); assert.ok(!me.moving && me.box[1] === floor);
 });
