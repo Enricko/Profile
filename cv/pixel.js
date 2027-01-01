@@ -70,7 +70,7 @@ h1 span { display: block; color: var(--lamp); }
 .card b { color: #fff; }
 .card p { color: #b5c3dc; }
 .cat { position: absolute; left: 6px; right: 0; bottom: 0; height: 39px; background: linear-gradient(transparent 31px, #e0a273 31px 32px, #b5754f 32px); }
-.cat img { width: 46px; height: 20px; margin: 11px 0 0 72px; }
+.cat img { width: 72px; height: 28px; margin: 3px 0 0 58px; }
 `;
 
 const icon = (name) => { const { w, h, d } = outline(name); return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="${d}"/></svg>`; };
@@ -96,7 +96,7 @@ export function pictures(facts, weeks) {
       const inner = make(96, 92, (k) => { sky(k, SKIES.dusk, 92); twinkle(k, starfield(96, 64, 6, 70), 1, '#ffe9d6', '#a07fc0'); portrait(k, 0, -4, 0); });
       c.rect(0, 0, 108, 104, '#1a1233').rect(1, 1, 106, 102, '#c98d4a').rect(1, 1, 106, 1, '#ffe0a0').rect(1, 1, 1, 102, '#ffe0a0').rect(5, 5, 98, 94, '#8a4f3c').paste(inner, 6, 6);
     }),
-    cat: make(46, 20, (c) => sleeping(c, 23, 20, 0)),
+    cat: make(72, 28, (c) => sleeping(c, 35, 28, 0)),
     ...Object.fromEntries(covers),
   };
 }

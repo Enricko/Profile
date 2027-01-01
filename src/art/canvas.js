@@ -27,6 +27,14 @@ export function mix(a, b, t) {
   return (0xff000000 | ((l + (((b >>> 16) & 255) - l) * t + 0.5) << 16) | ((g + (((b >>> 8) & 255) - g) * t + 0.5) << 8) | (r + ((b & 255) - r) * t + 0.5)) >>> 0;
 }
 
+/** A color at strength a over what may be see-through, as on the weather's canvas. */
+function over(under, c, a) {
+  const was = (under >>> 24) / 255;
+  if (was === 1) return mix(under, c, a);
+  const all = a + was * (1 - a), k = all ? a / all : 0;
+  return ((mix(under, c, k) & 0xffffff) | (Math.round(all * 255) << 24)) >>> 0;
+}
+
 /** Each channel times its own factor, for night and evening light. */
 export function tone(a, [r, g, b]) {
   a = num(a);
@@ -158,7 +166,7 @@ export class Canvas {
     x |= 0; y |= 0;
     if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
     const i = y * this.w + x;
-    this.px[i] = mix(this.px[i], c, a);
+    this.px[i] = over(this.px[i], c, a);
   }
 
   rect(x, y, w, h, c) {
@@ -209,7 +217,7 @@ export class Canvas {
         const dx = x + 0.5 - cx, dy = y + 0.5 - cy, d = Math.sqrt(dx * dx + dy * dy) / r;
         if (d >= 1) continue;
         const v = (1 - d) * Math.sqrt(1 - d) * steps, f = Math.floor(v), q = v - f > bayer(x, y) ? f + 1 : f;
-        if (q > 0) { const i = y * this.w + x; this.px[i] = mix(this.px[i], c, (q / steps) * strength); }
+        if (q > 0) { const i = y * this.w + x; this.px[i] = over(this.px[i], c, (q / steps) * strength); }
       }
     return this;
   }
@@ -254,6 +262,9 @@ export class Canvas {
     }
     return this;
   }
+
+  /** A part of it, as a canvas of its own. */
+  cut(x, y, w, h) { return new Canvas(w, h).paste(this, -x, -y); }
 
   /** What is left of the last screen, a dither pattern at a time: k from 0 to 1. */
   dissolve(last, k) {

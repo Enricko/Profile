@@ -19,7 +19,7 @@ export default function Contact() {
     tell('Your mail app should open with the message in it. If it does not, copy the address.');
   };
   return (
-    <section id="contact" className="contact">
+    <section id="contact" className="contact" data-place="day">
       <div className="wrap">
         <h2>Write me a postcard</h2>
         <p className="big">A product to build, a hard technical problem, or a question? I'd like to hear about it.</p>

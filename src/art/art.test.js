@@ -19,7 +19,9 @@ import { morning } from './scenes/morning.js';
 import { room } from './scenes/room.js';
 import { course, sea } from './scenes/sea.js';
 import { temple } from './scenes/temple.js';
-import { aside, weather } from './weather.js';
+import * as lufria from './lufria.js';
+import { walker } from './cat.js';
+import { weather } from './weather.js';
 import { weeksOf } from './weeks.js';
 
 const days = snapshot.contributions, weeks = weeksOf(days);
@@ -44,6 +46,21 @@ test('the light changes gently around the clock', () => {
   }
   assert.deepEqual(daylight(25.5), daylight(1.5));
   assert.ok(bright(daylight(12).sky[0]) > bright(daylight(0).sky[0]) + 200);
+});
+
+test('no pose of Lufria is cut off, and each looks its own', () => {
+  const { standing, striding, leaping, seated, away, lying } = lufria, all = [leaping(), leaping({ flip: true }), away({ busy: 1 }), lying({ breath: 1, sway: 1 })];
+  for (const sway of [-2, 2]) for (const flip of [false, true]) all.push(standing({ sway, flip }), standing({ sway, flip, left: 'up', right: 'up', wave: 2, eyes: 'wide', mouth: 'oh' }), seated({ sway, flip }), away({ sway, flip }));
+  for (let i = 0; i < 10; i++) all.push(striding(i / 10), striding(i / 10, { flip: true }));
+  for (const c of all) for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) if (!x || !y || x === c.w - 1 || y === c.h - 1) assert.equal(c.get(x, y), 0, `at ${x}, ${y}`);
+  assert.equal(new Set(all.map((c) => c.px.join())).size, all.length);
+});
+
+test('Lufria walks to where you point, jumps when asked, and stays on the roof', () => {
+  const c = new Canvas(200, 90), me = walker(150, { min: 24, max: 176 });
+  let t = 0; const go = (seconds, to) => { for (const end = t + seconds; t < end; t += 1 / 12) { me.step(c, t, 88, to); assert.ok(me.box[0] >= 9 && me.box[0] <= 163); } };
+  go(1, 60); assert.ok(me.moving); go(4, 60); assert.ok(!me.moving && Math.abs(me.box[0] + 14 - 60) < 15);
+  const floor = me.box[1]; me.hop(t); go(0.3, null); assert.ok(me.box[1] < floor - 8); go(1, 170); assert.ok(!me.moving && me.box[1] === floor);
 });
 
 test('every project has a cover that moves', () => {
@@ -81,12 +98,23 @@ test('the ship always has a course', () => {
 test('the weather leaves the words alone', () => {
   for (const kind of ['rain', 'petals', 'paws', 'lanterns']) {
     const c = new Canvas(200, 120);
-    c.rect(0, 0, 200, 120, '#101a47');
-    const before = c.px.slice();
-    aside(c, [[20, 20, 100, 60]], () => weather(c, 5, kind));
-    assert.ok(c.px.some((p, i) => p !== before[i]), `${kind} falls`);
-    for (let y = 20; y < 80; y++) for (let x = 20; x < 120; x++) assert.equal(c.px[y * 200 + x], before[y * 200 + x]);
+    weather(c, 5, kind, { words: [[20, 20, 100, 60]] });
+    assert.ok(c.px.some((p) => p !== 0), `${kind} falls`);
+    for (let y = 20; y < 80; y++) for (let x = 20; x < 120; x++) assert.equal(c.px[y * 200 + x], 0);
   }
+});
+
+test('the weather scrolls with the page', () => {
+  for (const kind of ['petals', 'paws', 'lanterns']) {
+    const a = new Canvas(200, 200), b = new Canvas(200, 200);
+    weather(a, 5, kind, { top: 300 }); weather(b, 5, kind, { top: 308 });
+    for (let y = 45; y < 155; y++) assert.deepEqual(b.px.slice((y - 8) * 200, (y - 7) * 200), a.px.slice(y * 200, (y + 1) * 200), `${kind}, row ${y}`);
+  }
+});
+
+test('indoors the rain only drips', () => {
+  const wet = (place) => { const c = new Canvas(200, 200); weather(c, 5, 'rain', { place: () => place }); return c.px.filter((p) => p).length; };
+  assert.ok(wet('indoors') > 0 && wet('indoors') * 5 < wet(null));
 });
 
 const source = (dir) => readdirSync(new URL(dir, import.meta.url)).filter((f) => /\.jsx?$/.test(f)).map((f) => [f, readFileSync(new URL(dir + f, import.meta.url), 'utf8')]);

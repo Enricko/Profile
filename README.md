@@ -57,7 +57,9 @@ CHROME=/usr/bin/google-chrome node tools/cv.mjs
 
 ## How the pictures are drawn
 
-All pictures are code: functions in `src/art` that paint a small canvas, which the page shows three times as big. `src/components/Scene.jsx` puts one in the page, and `src/lib/ticker.js` moves the ones on screen at twelve frames a second. The drawing tools, the letters and the cat-fox come from [Pixel Year](https://github.com/Enricko/git-wrapper-pixel).
+All pictures are code: functions in `src/art` that paint a small canvas, which the page shows three times as big. `src/components/Scene.jsx` puts one in the page, and `src/lib/ticker.js` moves the ones on screen at twelve frames a second. The weather is one layer over the whole page (`src/components/Weather.jsx`), above the pictures and below the words; a section marked `data-place="indoors"` only gets drips when it rains. The drawing tools and the letters come from [Pixel Year](https://github.com/Enricko/git-wrapper-pixel).
+
+Lufria, the character on the page, is a puppet in `src/art/lufria.js`: a head drawn letter by letter, and limbs that bend into any pose. `src/art/cat.js` says who does what in which scene. The small ones that fall are `public/mascots.png`, made from the drawings in `tools/mascots`.
 
 | Tool | Makes |
 | --- | --- |

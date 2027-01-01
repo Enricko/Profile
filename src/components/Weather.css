@@ -1,0 +1,3 @@
+/* above the pictures, below everything that can be read or pressed (.wrap in index.css) */
+.weather { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.weather canvas { position: absolute; left: 0; top: 0; display: block; image-rendering: pixelated; }

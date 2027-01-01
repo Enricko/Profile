@@ -26,7 +26,7 @@ export default function Education() {
   return (
     <section id="education" className="education">
       <div className="education-stage">
-        <Scene make={temple} open />
+        <Scene make={temple} />
         <div className="wrap on-scene" data-words>
           <h2>Education</h2>
           <ul className="schools">

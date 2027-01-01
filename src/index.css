@@ -51,7 +51,8 @@ button, a[href], label[for], summary { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus, #fff); outline-offset: 5px; }
 .icon { display: inline-block; vertical-align: -2px; flex: none; }
 
-.wrap { width: min(100% - 40px, 1200px); margin-inline: auto; position: relative; }
+#root { position: relative; }
+.wrap { width: min(100% - 40px, 1200px); margin-inline: auto; position: relative; z-index: 2; }
 .big { color: inherit; }
 [data-words] > * { width: fit-content; }
 @media (max-width: 350px) { .wrap { width: calc(100% - 24px); } }

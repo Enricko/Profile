@@ -53,7 +53,7 @@ export default function OpenSource() {
   return (
     <section id="contributions" className="open">
       <div className="open-sky">
-        <Scene make={dawn} open />
+        <Scene make={dawn} />
         <div className="wrap on-scene" data-words><h2>A year in the fields</h2><p className="big">What I planted on GitHub, one plot for every day.</p></div>
       </div>
       <div className="wrap">

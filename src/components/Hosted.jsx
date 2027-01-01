@@ -9,7 +9,7 @@ import './Hosted.css';
 export default function Hosted() {
   return (
     <section id="hosted" className="hosted">
-      <Scene make={market} open />
+      <Scene make={market} />
       <div className="wrap">
         <div className="hosted-words on-scene" data-words>
           <h2>Open to everyone</h2>

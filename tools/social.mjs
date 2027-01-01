@@ -35,14 +35,14 @@ function svg(c) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${c.w} ${c.h}" shape-rendering="crispEdges">${[...rows].map(([p, d]) => `<path fill="${color(p)}" d="${d}"/>`).join('')}</svg>\n`;
 }
 
-const mark = new Canvas(28, 26);
-head(28, 26).paint(mark, 0);
+const mark = new Canvas(30, 27);
+head(30, 27).paint(mark, 0);
 writeFileSync(path.join(PUBLIC, 'logo.svg'), svg(mark));
 
 const tile = new Canvas(32, 32);
-tile.rrect(0, 0, 32, 32, '#ffc94d', 4).paste(mark, 2, 4);
+tile.rrect(0, 0, 32, 32, '#ffc94d', 4).paste(mark, 1, 3);
 writeFileSync(path.join(PUBLIC, 'favicon.svg'), svg(tile));
 
-const square = new Canvas(36, 36);
-square.rect(0, 0, 36, 36, '#ffc94d').rect(0, 32, 36, 4, '#8a4352').rect(0, 32, 36, 1, '#f0a58a').paste(mark, 4, 6);
-writeFileSync(path.join(PUBLIC, 'logo.png'), png(square, 28));
+const square = new Canvas(38, 38);
+square.rect(0, 0, 38, 38, '#ffc94d').rect(0, 34, 38, 4, '#8a4352').rect(0, 34, 38, 1, '#f0a58a').paste(mark, 4, 7);
+writeFileSync(path.join(PUBLIC, 'logo.png'), png(square, 27));
