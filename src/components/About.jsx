@@ -1,4 +1,4 @@
-import { NUMBERS, PILLARS } from '../data/profile.js';
+import { NUMBERS, PILLARS, WORK } from '../data/profile.js';
 import { portrait } from '../art/cat.js';
 import { room } from '../art/scenes/room.js';
 import { SKIES, sky, starfield, twinkle } from '../art/scenery.js';
@@ -21,12 +21,7 @@ export default function About() {
             I'm Enricko Putra Hartono, and I often go by Lufria. I'm a software engineer, and I study
             computer science at Universitas AMIKOM Yogyakarta, on its IT professional track.
           </p>
-          <p>
-            My work runs from a web desktop that is a single Rust file, to remote desktop hosts with
-            little delay, video pipelines on the graphics card, and live numbers from real operations.
-            I care about the system underneath as much as the screen on top, and I like dense, calm
-            interfaces that respect the time of the person using them.
-          </p>
+          <p>{WORK}</p>
           <dl className="notes">
             {NUMBERS.map(({ value, label }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
