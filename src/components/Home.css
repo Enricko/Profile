@@ -1,0 +1,34 @@
+.home { position: relative; min-height: max(100svh, 680px); display: flex; flex-direction: column; background: linear-gradient(#17123a, #3a2162 50%, #a94b76 76%, #e0735f 84%, #57294a 90%); }
+.home-stage { position: absolute; inset: 0; overflow: hidden; }
+.home-words { padding-top: calc(var(--bar) + 28px); padding-bottom: 316px; pointer-events: none; }
+.home-words :is(a, .visits) { pointer-events: auto; }
+.home h1 { font-size: 40px; line-height: 48px; color: #fff; text-shadow: 0 2px var(--ink), 0 4px var(--ink), 2px 0 var(--ink), -2px 0 var(--ink), 0 -2px var(--ink), 2px 4px var(--ink), -2px 4px var(--ink); }
+.home h1 span { display: block; color: var(--lamp); }
+.home-role { margin-top: 12px; color: var(--lamp-light); }
+.home-lead { margin-top: 12px; max-width: 54ch; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 24px; max-width: none; }
+.home-facts { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 18px; max-width: 560px; }
+.home-facts a, .visits { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; }
+/* the number arrives later, so the count has a line to itself where it might not fit */
+@media (max-width: 480px) { .home-facts li:last-child { width: 100%; } }
+@media (pointer: coarse) { .home-facts a { min-height: 44px; } }
+.home-facts a { color: var(--cream); }
+.home-facts a:hover { color: var(--lamp); }
+.home-note { position: absolute; left: 20px; right: 20px; bottom: 14px; max-width: none; color: var(--cream); text-shadow: 0 2px #3a1a38, 2px 0 #3a1a38, -2px 0 #3a1a38, 0 -2px #3a1a38, 2px 2px #3a1a38, -2px 2px #3a1a38, 2px -2px #3a1a38, -2px -2px #3a1a38; pointer-events: none; }
+
+.cat-spot { position: absolute; left: 0; top: 0; width: 84px; height: 102px; will-change: transform; }
+.cat { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bubble { position: absolute; bottom: calc(100% + 18px); left: -12px; width: max-content; max-width: min(320px, 72vw); padding: 10px 16px 12px; color: var(--ink); background: var(--cream); box-shadow: 0 -3px var(--ink), 0 3px var(--ink), -3px 0 var(--ink), 3px 0 var(--ink); }
+.bubble::after { content: ''; position: absolute; left: 36px; top: 100%; width: 12px; height: 12px; background: linear-gradient(var(--cream) 6px, transparent 6px), linear-gradient(90deg, var(--cream) 6px, transparent 6px); box-shadow: -3px 0 var(--ink); }
+.is-right .bubble { left: auto; right: -12px; }
+.is-right .bubble::after { left: auto; right: 36px; }
+
+@media (min-width: 900px) {
+  .home-words { padding-top: calc(var(--bar) + 36px); padding-bottom: 260px; }
+  .home h1 { font-size: 80px; line-height: 88px; text-shadow: 0 4px var(--ink), 0 8px var(--ink), 4px 0 var(--ink), -4px 0 var(--ink), 0 -4px var(--ink), 4px 8px var(--ink), -4px 8px var(--ink); }
+}
+@media (min-width: 1200px) and (min-height: 880px) {
+  .home-words { padding-top: calc(var(--bar) + 56px); }
+  .home h1 { font-size: 120px; line-height: 128px; text-shadow: 0 6px var(--ink), 0 12px var(--ink), 6px 0 var(--ink), -6px 0 var(--ink), 0 -6px var(--ink), 6px 12px var(--ink), -6px 12px var(--ink); }
+  .home-role { margin-top: 24px; }
+}

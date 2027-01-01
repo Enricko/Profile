@@ -1,0 +1,35 @@
+.bar { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--bar); display: flex; align-items: center; gap: 18px; padding: 0 20px; background: var(--night); box-shadow: 0 3px #352a63; }
+.brand { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--cream); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; padding: 0 0 2px 2px; background: #b83a46; color: #fff; box-shadow: inset 0 3px #ff8a7a, inset 0 -3px #86283d; }
+.hours { display: flex; align-items: center; gap: 12px; }
+.hours .hours-sky { position: relative; inset: auto; width: 144px; height: 42px; }
+.hours-time { min-width: 52px; color: var(--soft); }
+.links { display: none; margin-left: auto; gap: 2px; }
+.links a { display: flex; align-items: center; min-height: 44px; padding: 0 8px 2px; color: var(--cream); text-decoration: none; white-space: nowrap; }
+.links a:hover { color: var(--lamp); }
+.links a[aria-current] { color: var(--lamp); box-shadow: inset 0 -3px var(--lamp); }
+.bar-tools { display: none; }
+.controls { display: flex; gap: 6px; }
+.tool { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-width: 44px; min-height: 44px; color: var(--cream); }
+.tool:hover { color: var(--lamp); background: #2c2352; }
+.tool:active { background: #41336f; }
+.bar-tools .tool-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.aa { min-width: 22px; text-align: center; }
+.menu-button { margin-left: auto; }
+
+.menu { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; color: var(--cream); background: transparent; }
+.menu::backdrop { background: rgb(10 7 24 / 0.72); }
+.menu-sheet { position: relative; width: min(100%, 420px); min-height: 100%; margin-left: auto; padding: 20px 24px 40px; background: var(--night); box-shadow: -3px 0 #352a63; }
+.menu-close { display: flex; margin-left: auto; }
+.menu ol a { display: flex; align-items: center; gap: 20px; min-height: 52px; color: var(--cream); text-decoration: none; }
+.menu ol a:hover, .menu ol a[aria-current] { color: var(--lamp); }
+.menu-hour { color: var(--soft); min-width: 56px; }
+.menu .controls { flex-direction: column; align-items: flex-start; margin: 20px 0; padding: 14px 0; box-shadow: 0 -3px #352a63, 0 3px #352a63; }
+.menu .tool { justify-content: flex-start; }
+.menu-links { display: flex; gap: 28px; }
+.menu-links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+
+@media (min-width: 1240px) and (max-width: 1399px) { .hours .hours-sky { width: 96px; } }
+@media (min-width: 1240px) { .links { display: flex; } .bar-tools { display: block; } .menu-button { display: none; } }
+@media (max-width: 350px) { .brand > span:last-child { display: none; } }
+@media (max-width: 420px) { .bar { gap: 14px; padding: 0 12px; } .hours .hours-sky { width: 96px; } }

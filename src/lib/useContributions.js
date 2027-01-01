@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchContributions, getContributionsSnapshot, isContributionsFresh } from './contributions';
+import { bundledContributions, fetchContributions, getContributionsSnapshot, isContributionsFresh } from './contributions';
 
 const sameDays = (a, b) =>
   a === b ||
@@ -15,16 +15,16 @@ const syncTo = (next) => (prev) => {
 };
 
 /**
- * The contribution calendar for a component: genuine data on the first render
- * (this visit's live data, a saved earlier visit, or the bundled snapshot),
- * then refreshed from GitHub in the background unless the saved copy is fresh.
+ * The contribution calendar for a component: the bundled snapshot on the first
+ * render (the same as in the prerendered page), then this visit's live data or a
+ * saved earlier visit, then refreshed from GitHub in the background unless the saved copy is fresh.
  * Returns { days, source: 'live' | 'cache' | 'snapshot', updatedAt }.
  *
  * A refresh that brings the same days keeps the existing array, so charts
  * keyed on it don't redraw; a failed refresh keeps whatever is showing.
  */
 export function useContributions() {
-  const [state, setState] = useState(getContributionsSnapshot);
+  const [state, setState] = useState(bundledContributions);
 
   useEffect(() => {
     // Data can land between the first render and this effect (a save made by

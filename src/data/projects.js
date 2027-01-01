@@ -1,12 +1,13 @@
 // Central catalog for the Projects section. Order matters: the public group
-// comes first (led by its featured project), then the private group.
+// comes first, then the private group.
 //
 // group:   'public' | 'private'  (drives the filter)
 // status:  'open-source' | 'live' | 'offline' | 'private'
-// flow:    the system's main path, in order. Featured cards show `detail`,
-//          compact cards show the labels only. Keep it to what the
-//          description already says; never invent internals.
+// flow:    the system's main path, in order. Keep it to what the description
+//          already says; never invent internals.
 // image:   only real screenshots from the project itself.
+// The small moving picture of each project is drawn in src/art/covers.js,
+// under the same id.
 
 export const PROJECTS = [
   {
@@ -15,11 +16,10 @@ export const PROJECTS = [
     group: 'public',
     status: 'open-source',
     category: 'Self-hosted web desktop',
-    featured: true,
     summary:
       'Resource Administration & Storage Toolkit: turns any Linux server into a fast, self-hosted web desktop shipped as a single Rust binary with a live browser playground.',
     highlights: [
-      'Single Rust + Axum binary with embedded UI and SQLite — no Node.js or external database on the host',
+      'Single Rust and Axum binary with embedded UI and SQLite: no Node.js or external database on the host',
       'Multi-window desktop for File Station, Docker Compose, domain Mail, live Resource Monitor, backups, and browser terminals',
       'Signed App Center catalog, NAS-style multi-user groups & Effective Access, and live SSE sync across desktop and mobile',
     ],
@@ -28,7 +28,7 @@ export const PROJECTS = [
       width: 1280,
       height: 800,
       alt: 'RAST dark-theme web desktop showing windowed File Station, Resource Monitor, and taskbar on a Linux server.',
-      caption: 'Screenshot of RAST dark theme — try the interactive playground at runrast.com.',
+      caption: 'RAST in its dark theme. There is a playground to try at runrast.com.',
     },
     tags: ['Rust', 'Axum', 'SQLite', 'Docker', 'SSE'],
     links: {
@@ -43,7 +43,7 @@ export const PROJECTS = [
     status: 'open-source',
     category: 'Windows remote desktop',
     summary:
-      'Single-executable 100% Rust Windows Remote Desktop Host with browser streaming (DXGI/GDI), PC audio, two-way voice/chat, 1-click RDP, and embedded Cloudflare Tunnel.',
+      'Single-executable 100% Rust Windows remote desktop host with browser streaming (DXGI/GDI), PC audio, two-way voice/chat, 1-click RDP, and embedded Cloudflare Tunnel.',
     flow: [
       { label: 'DXGI / GDI capture' },
       { label: 'Adaptive LFT1 stream' },
@@ -103,10 +103,10 @@ export const PROJECTS = [
     name: 'Lufria.tech Portfolio',
     group: 'public',
     status: 'live',
-    category: 'Design system',
+    category: 'Pixel art website',
     summary:
-      'This site. A dark, editorial portfolio built with React 19, Vite and plain-CSS design tokens, with live data from the GitHub API.',
-    tags: ['React 19', 'Vite', 'Design Tokens', 'CSS3'],
+      'This site: one night in Yogyakarta, from sunset to sunrise. Every picture is drawn by code, pixel by pixel, and the city and the rice fields show live data from GitHub.',
+    tags: ['React 19', 'Vite', 'Canvas', 'CSS3'],
     links: { live: 'https://lufria.tech', code: 'https://github.com/Enricko/Profile' },
   },
   {
@@ -115,7 +115,6 @@ export const PROJECTS = [
     group: 'private',
     status: 'private',
     category: 'Fintech & algorithmic',
-    featured: true,
     summary:
       'Algorithmic market signal engine and Discord bot delivering scheduled BPJS/BSJP analysis, real-time WebSocket market streams and portfolio risk telemetry.',
     flow: [
@@ -169,6 +168,6 @@ export const PROJECTS = [
 
 export const PROJECT_FILTERS = [
   { id: 'all', label: 'All' },
-  { id: 'public', label: 'Open & live' },
+  { id: 'public', label: 'Open and live' },
   { id: 'private', label: 'Private systems' },
 ];
