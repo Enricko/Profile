@@ -12,7 +12,7 @@ function painting(w, h) {
 
 export default function About() {
   return (
-    <section id="about" className="about">
+    <section id="about" className="about" data-place="indoors">
       <div className="wrap about-words">
         <figure className="painting"><Scene make={painting} /><figcaption className="sr-only">A pixel portrait of Lufria, a white cat-fox with a red scarf, one amber eye and one blue.</figcaption></figure>
         <div className="about-text">

@@ -11,6 +11,7 @@ import Education from './components/Education.jsx';
 import OpenSource from './components/OpenSource.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+import Weather from './components/Weather.jsx';
 
 export default function App() {
   useEffect(wake, []);
@@ -30,6 +31,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Weather />
     </>
   );
 }

@@ -2,7 +2,7 @@
 import { BODY, Canvas, MINI, bayer, hex, mix, random } from './canvas.js';
 import { SKIES, ridge, sky, volcano } from './scenery.js';
 import { tugu } from './places.js';
-import { CAT, POSES } from './sprites.js';
+import { standingBy } from './cat.js';
 
 export const COVER = { w: 72, h: 48 };
 const back = (c, a, b) => { for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) c.dot(x, y, y / c.h > bayer(x, y) * 0.7 + 0.15 ? b : a); };
@@ -72,9 +72,8 @@ const DRAW = {
     c.rect(7, 5, 60, 40, '#5a2f5c').rect(5, 3, 60, 40, '#1d1438').rect(5, 3, 60, 6, '#fdf3e4').rect(7, 5, 2, 2, '#ff6f61').rect(10, 5, 2, 2, '#ffc94d').rect(13, 5, 2, 2, '#5fbf62').rect(19, 4, 42, 4, '#d9c9c0').text(21, 4, 'LUFRIA', '#7a5a78', MINI);
     const v = new Canvas(58, 33); sky(v, SKIES.dusk, 30); volcano(v, 42, 30, 18, { light: '#c0708f', main: '#8f4f86', shade: '#653a74', dark: '#452a60' }); v.rect(0, 29, 58, 4, '#8a4352').rect(0, 29, 58, 1, '#f0a58a');
     for (let i = 0; i < 9; i++) v.dot((i * 23) % 58, (i * 7) % 13, Math.sin(t * 2 + i) > 0 ? '#ffffff' : '#a07fc0');
+    standingBy(v, 20, 56, t);
     c.paste(v, 6, 9);
-    const rows = t % 4.3 > 4.1 ? POSES.SHUT : POSES.SIT;
-    c.sprite(13, 15, rows.slice(0, 27), CAT);
   },
   tradingadvisory(c, t) {
     back(c, '#1a1638', '#241c4c');

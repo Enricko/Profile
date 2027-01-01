@@ -67,7 +67,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="projects">
+    <section id="projects" className="projects" data-place="indoors">
       <div className="bulbs" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} />)}</div>
       <div className="wrap">
         <div className="projects-head">

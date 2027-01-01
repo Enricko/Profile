@@ -126,7 +126,7 @@ export function room(w, h) {
       for (let i = 0; i < 3; i++) { const a = (t * 0.5 + i / 3) % 1; if (a < 0.8) c.glaze(mx + 2 + Math.sin(a * 7 + i) * 1.5, desk - 7 - a * 9, '#fff3e0', 0.6 * (1 - a)); }
       // on its stool, back to us
       c.rect(mid - 12, floor - 9, 24, 3, '#c9694c').rect(mid - 12, floor - 9, 24, 1, '#f0a58a').rect(mid - 9, floor - 6, 2, 13, WOOD.dark).rect(mid + 7, floor - 6, 2, 13, WOOD.dark).rect(mid - 9, floor, 18, 1, WOOD.dark);
-      sitting(c, mid, floor - 9, t, { back: true });
+      sitting(c, mid, floor - 9, t, { back: true, busy: true });
     },
   };
 }

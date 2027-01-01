@@ -18,7 +18,7 @@ export default function Stack() {
   const [filter, setFilter] = useState('all');
   const lit = LANGUAGES.filter((l) => belongs(l, filter)), rest = LANGUAGES.filter((l) => !belongs(l, filter));
   return (
-    <section id="skills" className="stack">
+    <section id="skills" className="stack" data-place="indoors">
       <div className="trays" aria-hidden="true" />
       <div className="wrap">
         <h2>The machines underneath</h2>

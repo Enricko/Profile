@@ -17,7 +17,7 @@ export function morning(w, h) {
     paint(c, t) {
       c.copy(far);
       sleeping(c, w * 0.5, base + 7, t);
-      for (let i = 0; i < 3; i++) { const a = ((t + i * 1.5) / 4.5) % 1; if (a < 0.9) c.text(w * 0.5 - 22 - a * 9 + Math.sin(a * 9) * 2, base - 12 - a * 18, a < 0.4 ? 'z' : 'Z', '#3a5a78'); }
+      for (let i = 0; i < 3; i++) { const a = ((t + i * 1.5) / 4.5) % 1; if (a < 0.9) c.text(w * 0.5 - 8 + a * 7 + Math.sin(a * 9) * 2, base - 21 - a * 17, a < 0.4 ? 'z' : 'Z', '#3a5a78'); }
       for (let i = 0; i < 2; i++) { const x = w * (0.3 + i * 0.42) + Math.sin(t * 0.6 + i * 3) * 24, y = base - 8 + Math.sin(t * 1.7 + i) * 6, open = Math.sin(t * 11 + i) > 0; const col = i ? '#f0803c' : '#4f8df0'; c.dot(x, y, '#2a2233').rect(x - (open ? 2 : 1), y - 1, open ? 2 : 1, 2, col).rect(x + 1, y - 1, open ? 2 : 1, 2, col); }
     },
   };

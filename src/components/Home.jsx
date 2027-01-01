@@ -52,9 +52,9 @@ export default function Home() {
   return (
     <section id="home" className="home" onPointerMove={(e) => { if (e.pointerType === 'mouse') point(e); }} onPointerDown={point}>
       <div className="home-stage">
-        <Scene make={home} options={options} input={input} after={follow} open />
+        <Scene make={home} options={options} input={input} after={follow} />
         <div ref={cat} className="cat-spot">
-          <button type="button" className="cat" onClick={speak} aria-label="Talk to the cat" />
+          <button type="button" className="cat" onClick={speak} aria-label="Talk to Lufria" />
           <p className="bubble" role="status" hidden={line < 0}>{LINES[line]}</p>
         </div>
       </div>

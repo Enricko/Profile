@@ -3,7 +3,7 @@ import { Canvas, MINI, mix, random } from '../canvas.js';
 import { SKIES, moon, sky, twinkle } from '../scenery.js';
 import { starsIn } from '../sky.js';
 import { cone, lamp, tree } from '../places.js';
-import { POSES, CAT } from '../sprites.js';
+import { standingBy } from '../cat.js';
 
 export const GROUND = '#1b2048';
 
@@ -49,8 +49,8 @@ export function market(w, h, { at = null } = {}) {
       c.glow(x, table - 8, 74, '#ffb454', 0.42 * flick, 7);
       // poles and the sheet
       for (const px of [x - W + 2, x + W - 4]) c.rect(px, top + 8, 2, base - top - 10, '#7a4a3c').rect(px, top + 8, 1, base - top - 10, '#b5754f');
-      // the cat behind the counter
-      c.sprite(x - 14, table - 32, t % 4.3 > 4.1 ? POSES.SHUT : POSES.SIT, CAT);
+      // Lufria behind the counter
+      standingBy(c, x, table + 18, t);
       for (let j = 0; j < 15; j++) for (let i = -W - 6 + Math.round(j * -0.5); i <= W + 6 + Math.round(j * 0.5); i++) { const band = Math.floor((i + 300 - j * 0.12 * Math.sign(i)) / 9) % 2; c.dot(x + i, top + j, j === 0 ? '#ffd2a0' : band ? (j > 11 ? '#2f5fa8' : '#3f7fd0') : j > 11 ? '#c75f35' : '#f08a4b'); }
       for (let i = -W - 12; i <= W + 12; i++) { const d = Math.round(1.5 + Math.sin(i * 0.7 + t * 1.5) * 1.2), band = Math.floor((i + 300) / 9) % 2; c.rect(x + i, top + 15, 1, d, band ? '#264f8e' : '#a84c30'); }
       // the lamp under it
