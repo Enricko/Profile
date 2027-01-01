@@ -2,7 +2,7 @@
 .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--cream); text-decoration: none; }
 /* the cat-fox looks over the edge of the bar; its picture stands in until it can blink */
 .brand { align-self: stretch; }
-.brand-mark { --px: 2px; align-self: flex-end; position: relative; width: 60px; height: 54px; background: url('/logo.svg?v=2') center / 100% 100% no-repeat; }
+.brand-mark { --px: 2px; align-self: flex-end; position: relative; width: 60px; height: 54px; background: url('/logo.svg?v=3') center / 100% 100% no-repeat; }
 .hours { display: flex; align-items: center; gap: 12px; }
 .hours .hours-sky { position: relative; inset: auto; width: 144px; height: 42px; }
 .hours-time { min-width: 50px; color: var(--soft); white-space: nowrap; }
