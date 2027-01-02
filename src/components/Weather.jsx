@@ -54,12 +54,13 @@ export default function Weather() {
       empty = false;
     };
     const size = () => {
+      const was = S;
       S = pixel();
       const w = Math.ceil(root.clientWidth / S), h = Math.ceil(innerHeight / S) + 2 * MORE;
       words = bareWords(root).map((r) => r.map((v) => v / S));
       const start = root.getBoundingClientRect().top;
       places = [...root.querySelectorAll('[data-place]')].map((e) => { const r = e.getBoundingClientRect(); return [(r.top - start) / S, (r.bottom - start) / S, e.dataset.place]; });
-      if (!art || art.w !== w || art.h < h) { // a phone's address bar comes and goes: that is no reason to start over
+      if (!art || art.w !== w || art.h < h || S !== was) { // a phone's address bar comes and goes: that is no reason to start over
         canvas.width = w; canvas.height = h;
         canvas.style.width = `${w * S}px`; canvas.style.height = `${h * S}px`;
         art = new Canvas(w, h);
