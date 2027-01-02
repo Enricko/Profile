@@ -23,7 +23,7 @@ export default function Scene({ make, options, input, open = false, after, class
 
   useEffect(() => {
     const host = box.current, canvas = el.current, g = canvas.getContext('2d');
-    let scene = null, art = null, image = null, leave = null, seen = false;
+    let scene = null, art = null, image = null, leave = null, seen = false, scale = 0;
 
     const paint = (t, still) => {
       if (!scene) return;
@@ -34,7 +34,8 @@ export default function Scene({ make, options, input, open = false, after, class
     };
     const size = () => {
       const S = pixel(host), w = Math.ceil(host.clientWidth / S), h = Math.ceil(host.clientHeight / S);
-      if (!w || !h || (art && art.w === w && art.h === h)) return;
+      if (!w || !h || (art && art.w === w && art.h === h && S === scale)) return; // as many dots can still be larger ones
+      scale = S;
       canvas.width = w; canvas.height = h;
       canvas.style.width = `${w * S}px`; canvas.style.height = `${h * S}px`;
       art = new Canvas(w, h);
@@ -48,13 +49,14 @@ export default function Scene({ make, options, input, open = false, after, class
 
     const sized = new ResizeObserver(size);
     sized.observe(host);
+    addEventListener('resize', size); // --px can change while the box stays as large as it was
     const visible = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting === seen) return;
       seen = entry.isIntersecting;
       if (seen) leave = join(paint); else { leave?.(); leave = null; }
     }, { rootMargin: '120px' });
     visible.observe(host);
-    return () => { sized.disconnect(); visible.disconnect(); leave?.(); };
+    return () => { sized.disconnect(); visible.disconnect(); removeEventListener('resize', size); leave?.(); };
   }, [make, options, input, open]);
 
   useEffect(() => { box.current.poke?.(); }, [falling]);
